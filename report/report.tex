@@ -212,23 +212,26 @@ Dataset & Configuration & Accuracy & Reused (wrong) & Tool calls & Input tokens 
 report/tables/datasets.tex).}}
 
 \plot[4.6in]{efficiency_vs_accuracy.png}
-  {Efficiency against correctness, as the change in input tokens and in accuracy relative to the
-  baseline. Small markers are single datasets and the large hollow markers are the totals over all
-  eight.}{fig:effacc}
+  {Efficiency against correctness relative to the baseline. Small markers are single datasets,
+  large markers are totals over all eight, and the shaded band is the run-to-run noise in input tokens
+  measured on identical tasks.}{fig:effacc}
 
 \plot[\textwidth]{tokens_by_dataset.png}
-  {Mean input tokens per task for each dataset and configuration.}{fig:tokens}
+  {Mean input tokens per task for each dataset and configuration, with the change from the
+  baseline in percent above each bar.}{fig:tokens}
 
 \plot[\textwidth]{task_threshold_sweep.png}
   {Effect of the similarity threshold on task-level reuse. Solid lines use key validation and
-  MinHash, dashed lines MinHash alone. The dotted line marks the calibrated threshold.}{fig:tausweep}
+  MinHash, dashed lines MinHash alone, and the red area marks the wrong answers that skipping the key check
+  would cause. The gray region is where the calibrated threshold allows reuse.}{fig:tausweep}
 
 \plot[4.6in]{content_threshold_sweep.png}
-  {Share of characters saved by content folding when every scenario file is read once, as a function
-  of the content threshold.}{fig:contentsweep}
+  {Share of characters saved by content folding when every scenario file is read once,
+  as a function of the content threshold.}{fig:contentsweep}
 
 \plot[\textwidth]{overhead_vs_savings.png}
-  {Time spent on MinHash lookups and diffs against the wall-clock time saved.}{fig:overhead}
+  {Wall-clock time saved by the combined configuration against the time spent on MinHash
+  lookups and diffs, with the ratio of the two above each dataset.}{fig:overhead}
 
 \clearpage
 % ---------------------------------------------------------------------------
