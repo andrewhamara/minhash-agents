@@ -185,7 +185,8 @@ def main(argv=None):
     ap.add_argument("--runs", default=os.path.join(ROOT, "runs"), help="per-task working directories")
     args = ap.parse_args(argv)
     provider.api_key("gemini")   # load the key file once, before threads race to load it lazily
-    jobs = [(d, c) for c in args.configs.split(",") for d in args.datasets.split(",")]
+    # dataset-major: all configs of a dataset run together, so a partial run still compares them
+    jobs = [(d, c) for d in args.datasets.split(",") for c in args.configs.split(",")]
     with cf.ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(run_job, d, c, args): (d, c) for d, c in jobs}
         for fut in cf.as_completed(futures):
