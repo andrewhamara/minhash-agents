@@ -1,0 +1,6 @@
+[submodule "external/Spartacus"]
+	path = external/Spartacus
+	url = https://github.com/sahiljoshi515/Spartacus.git
+[submodule "external/Assignment2_COMP_580"]
+	path = external/Assignment2_COMP_580
+	url = https://github.com/andrewhamara/Assignment2_COMP_580.git

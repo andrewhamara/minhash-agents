@@ -1,0 +1,105 @@
+"""Unit tests: MinHash estimator accuracy, LSH recall, policy safety, lossless content folds."""
+
+import glob
+import json
+import os
+import random
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "external", "Spartacus"), os.path.join(ROOT, "external", "Assignment2_COMP_580")]
+DATA = os.path.join(ROOT, "external", "Assignment2_COMP_580", "assignment2", "datasets")
+
+import minhash as mh  # noqa: E402
+from content import ContentReuse, expand, strip_numbers  # noqa: E402
+from policy import ReusePolicy  # noqa: E402
+
+
+def _history_texts(dataset):
+    with open(os.path.join(DATA, dataset, "env", "history.jsonl")) as fh:
+        return [(r["subject"] if "subject" in r else r["title"]) + "\n" + r["body"] for r in map(json.loads, fh)]
+
+
+def test_shingles_are_word_trigrams():
+    assert mh.shingles("The quick brown fox") == {"the quick brown", "quick brown fox"}
+    assert mh.shingles("E-1042 at 10:30", mask_numbers=True) == {"e 0 at", "0 at 0", "at 0 0"}
+
+
+def test_signature_is_deterministic_and_128_long():
+    a, b = mh.MinHasher(), mh.MinHasher()
+    sig = a.signature_of("a b c d e f")
+    assert len(sig) == 128 and sig == b.signature_of("a b c d e f")
+
+
+def test_estimate_close_to_exact_jaccard():
+    texts = _history_texts("tickets")
+    hasher, rng = mh.MinHasher(), random.Random(0)
+    errors = []
+    for _ in range(300):
+        x, y = rng.sample(texts, 2)
+        exact = mh.jaccard(mh.shingles(x), mh.shingles(y))
+        errors.append(abs(exact - mh.estimate_jaccard(hasher.signature_of(x), hasher.signature_of(y))))
+    assert sum(errors) / len(errors) < 0.03 and max(errors) < 0.15
+
+
+def test_lsh_retrieves_near_duplicates():
+    texts = _history_texts("docs")
+    index = mh.MinHashIndex()
+    for i, t in enumerate(texts):
+        index.add(i, t)
+    for i, t in enumerate(texts[:30]):
+        edited = t.replace(" the ", " a ", 2)
+        assert index.query(edited)[0][0] == i
+
+
+def test_policy_never_reuses_a_wrong_answer_from_history():
+    """Replay each incoming stream against history only; every reuse must pass the verifier."""
+    import importlib.util
+    for dataset in ["tickets", "bugs", "docs", "configs", "logs"]:
+        spec = importlib.util.spec_from_file_location("v", os.path.join(DATA, dataset, "verify.py"))
+        verifier = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(verifier)
+        policy = ReusePolicy.from_env(os.path.join(DATA, dataset, "env"))
+        for path in glob.glob(os.path.join(DATA, dataset, "env", "incoming", "*.json")):
+            task = json.load(open(path))
+            decision = policy.lookup(task)
+            if decision.reuse:
+                assert all(ok for ok, _ in verifier.grade(task["tid"], decision.answer).values()), task["tid"]
+
+
+def test_folds_are_lossless_and_gated(tmp_path):
+    words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"]
+    base = "\n".join("%s_%s_%d = %s %s  # setting for %s" % (words[i % 10], words[(i * 3) % 10], i,
+                                                           words[(i * 7) % 10], i, words[(i // 10) % 10])
+                      for i in range(60))
+    lines = base.split("\n")
+    lines[10] = "alpha_delta_10 = CHANGED 999"
+    del lines[40]
+    lines.insert(20, "new_key = 42")
+    (tmp_path / "a.txt").write_text(base)
+    (tmp_path / "b.txt").write_text("\n".join(lines))
+    (tmp_path / "c.txt").write_text("\n".join("totally different line %d xyz" % (i * 7) for i in range(60)))
+    reuse = ContentReuse(str(tmp_path))
+    read = {t.name: t for t in reuse.tools()}["read_file"]
+    full_a = read.run(path="a.txt")
+    folded = read.run(path="b.txt")
+    assert folded.startswith("[reuse]") and len(folded) < len(full_a) / 2
+    assert "CHANGED 999" in folded and "new_key = 42" in folded and "- base 41:" in folded
+    assert expand(base.split("\n"), folded) == lines
+    assert not read.run(path="c.txt").startswith("[reuse]")          # dissimilar: original
+    assert read.run(path="a.txt").startswith("[reuse] a.txt is identical")  # exact repeat
+
+
+def test_folds_lossless_on_real_scenarios():
+    for dataset in ["configs", "hosts", "code", "revisions"]:
+        for sdir in sorted(glob.glob(os.path.join(DATA, dataset, "env", "scenarios", "*")))[:6]:
+            reuse = ContentReuse(sdir)
+            for path in sorted(glob.glob(os.path.join(sdir, "**", "*"), recursive=True)):
+                if not os.path.isfile(path):
+                    continue
+                rel = os.path.relpath(path, sdir)
+                original = reuse.core["read_file"].run(path=rel)
+                out = reuse.fold(rel, original, numbered=True)
+                stat = reuse.stats[-1]
+                if stat["folded"] and " is identical to " not in out.split("\n")[0]:
+                    assert expand(reuse.bases[stat["base"]], out) == strip_numbers(original)
