@@ -28,24 +28,29 @@ import matplotlib.pyplot as plt  # noqa: E402
 RESULTS = os.path.join(ROOT, "results")
 FIGS = os.path.join(RESULTS, "figures")
 CONFIG_ORDER = ["baseline", "task", "content", "both"]
-COLORS = {"baseline": "#257de0", "task": "#f47230", "content": "#00b894", "both": "#f2a600"}
+# Paul Tol "bright", blue nudged for chroma; validated colorblind-safe for all pairs.
+COLORS = {"baseline": "#2F6EBA", "task": "#EE6677", "content": "#228833", "both": "#AA3377"}
+MARKERS = {"baseline": "o", "task": "s", "content": "^", "both": "D"}
 CORPUS = ["hosts", "configs", "code", "threads", "logs"]
-TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+INK, MUTED, GRID = "#222222", "#555555", "#E3E3E3"
+WIDTH = 6.5   # inches: the report's text width, so figures print at their true size
+
+plt.rcParams.update({
+    "font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIX Two Text"],
+    "mathtext.fontset": "stix", "font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9,
+    "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+    "axes.linewidth": 0.6, "axes.edgecolor": "#444444", "axes.labelcolor": INK,
+    "xtick.color": "#444444", "ytick.color": "#444444", "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6, "xtick.major.size": 3, "ytick.major.size": 3,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
+    "savefig.dpi": 400, "savefig.bbox": "tight", "savefig.pad_inches": 0.03,
+})
 
 
-def style(ax, title, xlabel=None, ylabel=None):
-    ax.set_title(title, color=TEXT, fontsize=11, loc="left")
-    if xlabel:
-        ax.set_xlabel(xlabel, color=MUTED)
-    if ylabel:
-        ax.set_ylabel(ylabel, color=MUTED)
-    ax.grid(True, color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    for side in ("left", "bottom"):
-        ax.spines[side].set_color("#bbbbbb")
-    ax.tick_params(colors=MUTED, labelsize=9)
+def save(fig, name):
+    fig.savefig(os.path.join(FIGS, name))
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------------------- results
@@ -197,55 +202,66 @@ def plot_results(summary):
     datasets = [d for d in DATASETS if (d, "baseline") in by]
     configs = [c for c in CONFIG_ORDER if any((d, c) in by for d in datasets)]
 
-    # 1. input tokens per dataset, grouped bars (one axis, one measure)
-    fig, ax = plt.subplots(figsize=(10, 4))
+    # mean input tokens per task, grouped bars
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.4))
     width = 0.8 / len(configs)
     for k, c in enumerate(configs):
         xs = [i + (k - (len(configs) - 1) / 2) * width for i in range(len(datasets))]
         ys = [by[(d, c)]["input_tokens"] / by[(d, c)]["tasks"] / 1000 if (d, c) in by else 0 for d in datasets]
-        ax.bar(xs, ys, width * 0.9, color=COLORS[c], label=c)
+        ax.bar(xs, ys, width * 0.88, color=COLORS[c], label=c, linewidth=0)
     ax.set_xticks(range(len(datasets)), datasets)
-    style(ax, "Mean input tokens per task", ylabel="thousand tokens")
-    ax.legend(frameon=False, ncols=len(configs), loc="upper left")
-    fig.tight_layout()
-    fig.savefig(os.path.join(FIGS, "tokens_by_dataset.png"), dpi=200)
+    ax.tick_params(axis="x", length=0)
+    ax.grid(axis="x", visible=False)
+    ax.set_ylabel("input tokens per task (thousands)")
+    ax.legend(ncols=len(configs), loc="upper right", handlelength=1.2, columnspacing=1.2)
+    save(fig, "tokens_by_dataset.png")
 
-    # 2. efficiency vs correctness: token change vs accuracy change, relative to baseline
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
+    # efficiency vs correctness, relative to the baseline
+    fig, ax = plt.subplots(figsize=(4.6, 3.0))
+    ax.axhline(0, color="#999999", lw=0.6, zorder=1)
+    ax.axvline(0, color="#999999", lw=0.6, zorder=1)
     for c in [c for c in configs if c != "baseline"]:
         pts = [(100 * (by[(d, c)]["input_tokens"] / by[(d, "baseline")]["input_tokens"] - 1),
                 100 * (by[(d, c)]["accuracy"] - by[(d, "baseline")]["accuracy"]), d)
                for d in datasets if (d, c) in by and by[(d, "baseline")]["input_tokens"]]
-        ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=40, color=COLORS[c], label=c,
-                   edgecolors="white", linewidths=1.5, zorder=3)
-        if c == "both":
-            for k, (x, y, d) in enumerate(sorted(pts)):
-                ax.annotate(d, (x, y), xytext=(0, 9 if k % 2 == 0 else -13), textcoords="offset points",
-                            fontsize=8, color=MUTED, ha="center")
-    ax.axhline(0, color="#999999", linewidth=1)
-    ax.axvline(0, color="#999999", linewidth=1)
-    style(ax, "Efficiency vs correctness (each point = one dataset)",
-          "input tokens vs baseline (%)", "accuracy vs baseline (points)")
-    ax.legend(frameon=False)
-    fig.tight_layout()
-    fig.savefig(os.path.join(FIGS, "efficiency_vs_accuracy.png"), dpi=200)
+        ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=22, marker=MARKERS[c], color=COLORS[c],
+                   label=c, edgecolors="white", linewidths=0.6, zorder=3)
+    # one large outlined marker per configuration: the totals over all datasets
+    def total(c, key):
+        rs = [s for s in summary if s["config"] == c]
+        n = sum(s["tasks"] for s in rs)
+        return sum(s[key] * (s["tasks"] if key == "accuracy" else 1) for s in rs) / (n if key == "accuracy" else 1)
+    for c in [c for c in configs if c != "baseline"]:
+        x = 100 * (total(c, "input_tokens") / total("baseline", "input_tokens") - 1)
+        y = 100 * (total(c, "accuracy") - total("baseline", "accuracy"))
+        ax.scatter([x], [y], s=95, marker=MARKERS[c], facecolors="white", edgecolors=COLORS[c], linewidths=1.6,
+                   zorder=4)
+        dx, dy, ha = {"task": (9, -12, "left"), "both": (-10, -3, "right"), "content": (0, -15, "center")}[c]
+        ax.annotate("%s overall" % c, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center",
+                    fontsize=7.5, color=MUTED)
+    ax.set_xlabel("change in input tokens vs. baseline (%)")
+    ax.set_ylabel("change in accuracy (points)")
+    ax.legend(loc="lower right", handletextpad=0.3, title="per dataset", title_fontsize=7.5)
+    save(fig, "efficiency_vs_accuracy.png")
 
-    # 3. overhead vs savings, per dataset, for the combined configuration
+    # overhead vs savings for the combined configuration
     if all((d, "both") in by for d in datasets):
-        fig, ax = plt.subplots(figsize=(10, 4))
+        fig, ax = plt.subplots(figsize=(WIDTH, 2.3))
         saved = [(by[(d, "baseline")]["time_s"] - by[(d, "both")]["time_s"]) for d in datasets]
         over = [by[(d, "both")]["lookup_s"] + by[(d, "both")]["content_s"] for d in datasets]
         xs = range(len(datasets))
-        ax.bar([x - 0.2 for x in xs], saved, 0.36, color=COLORS["both"], label="wall time saved vs baseline (s)")
-        ax.bar([x + 0.2 for x in xs], over, 0.36, color=COLORS["baseline"], label="MinHash + diff overhead (s)")
+        ax.bar([x - 0.19 for x in xs], saved, 0.34, color=COLORS["baseline"], linewidth=0,
+               label="wall-clock time saved vs. baseline")
+        ax.bar([x + 0.19 for x in xs], over, 0.34, color=COLORS["task"], linewidth=0,
+               label="MinHash lookup + diff overhead")
         ax.set_xticks(list(xs), datasets)
-        ax.set_yscale("symlog", linthresh=1)
-        ax.set_ylim(0, max(saved + over) * 4)
-        style(ax, "Computational overhead vs time saved (both mechanisms)", ylabel="seconds (symlog)")
-        ax.legend(frameon=False, loc="upper center", ncols=2, bbox_to_anchor=(0.5, -0.12))
-        fig.tight_layout()
-        fig.savefig(os.path.join(FIGS, "overhead_vs_savings.png"), dpi=200)
-    plt.close("all")
+        ax.tick_params(axis="x", length=0)
+        ax.grid(axis="x", visible=False)
+        ax.set_yscale("log")
+        ax.set_ylim(0.3, max(saved + over) * 3)
+        ax.set_ylabel("seconds (log scale)")
+        ax.legend(ncols=2, loc="upper right")
+        save(fig, "overhead_vs_savings.png")
 
 
 # ---------------------------------------------------------------------------- offline sweeps
@@ -288,28 +304,31 @@ def task_sweep(datasets):
 
 
 def plot_task_sweep(rows, datasets):
-    fig, axes = plt.subplots(2, (len(datasets) + 1) // 2, figsize=(13, 6), sharex=True, sharey=True)
+    from matplotlib.lines import Line2D
+    ncol = (len(datasets) + 1) // 2
+    fig, axes = plt.subplots(2, ncol, figsize=(WIDTH, 3.4), sharex=True, sharey=True)
     for ax, d in zip(axes.flat, datasets):
-        for validate, ls in ((True, "-"), (False, "--")):
+        for validate, ls in ((True, "-"), (False, (0, (3, 1.5)))):
             rs = sorted([r for r in rows if r["dataset"] == d and r["validate"] == validate and not r["calibrated"]],
                         key=lambda r: r["tau"])
-            tag = "key + MinHash" if validate else "MinHash only"
-            ax.plot([r["tau"] for r in rs], [100 * r["reuse_ok"] / r["tasks"] for r in rs], ls, lw=2,
-                    color=COLORS["task"], label="correct reuse (%s)" % tag)
-            ax.plot([r["tau"] for r in rs], [100 * r["reuse_wrong"] / r["tasks"] for r in rs], ls, lw=2,
-                    color=COLORS["baseline"], label="wrong reuse (%s)" % tag)
+            taus = [r["tau"] for r in rs]
+            ax.plot(taus, [100 * r["reuse_ok"] / r["tasks"] for r in rs], ls=ls, lw=1.2, color=COLORS["baseline"])
+            ax.plot(taus, [100 * r["reuse_wrong"] / r["tasks"] for r in rs], ls=ls, lw=1.2, color=COLORS["task"])
         cal = next(r for r in rows if r["dataset"] == d and r["validate"] and r["calibrated"])
-        ax.axvline(cal["tau"], color="#999999", lw=1, ls=":")
-        style(ax, "%s (calibrated τ=%.2f)" % (d, cal["tau"]))
+        ax.axvline(cal["tau"], color="#777777", lw=0.6, ls=":")
+        ax.set_title("%s ($\\tau$ = %.2f)" % (d, cal["tau"]), pad=3)
+        ax.set_xticks([0.2, 0.5, 0.8])
     for ax in axes[-1]:
-        ax.set_xlabel("similarity threshold τ", color=MUTED)
+        ax.set_xlabel("threshold $\\tau$")
     for ax in axes[:, 0]:
-        ax.set_ylabel("% of incoming tasks", color=MUTED)
-    handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncols=4, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
-    fig.savefig(os.path.join(FIGS, "task_threshold_sweep.png"), dpi=200)
-    plt.close(fig)
+        ax.set_ylabel("% of tasks")
+    handles = [Line2D([], [], color=COLORS["baseline"], lw=1.2, label="correct reuse"),
+               Line2D([], [], color=COLORS["task"], lw=1.2, label="wrong reuse"),
+               Line2D([], [], color="#444444", lw=1.2, label="key + MinHash"),
+               Line2D([], [], color="#444444", lw=1.2, ls=(0, (3, 1.5)), label="MinHash only")]
+    fig.legend(handles=handles, loc="lower center", ncols=4, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.05, 1, 1), h_pad=0.6, w_pad=0.4)
+    save(fig, "task_threshold_sweep.png")
 
 
 def content_sweep(datasets, taus=(0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)):
@@ -346,26 +365,38 @@ def content_sweep(datasets, taus=(0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)):
 
 
 def plot_content_sweep(rows, datasets):
-    fig, ax = plt.subplots(figsize=(7, 4))
-    palette = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
-    for color, d in zip(palette, datasets):
-        rs = sorted([r for r in rows if r["dataset"] == d], key=lambda r: r["tau"])
-        ax.plot([r["tau"] for r in rs], [100 * r["saved"] for r in rs], "-o", lw=2, ms=4, color=color, label=d)
-    style(ax, "Content folding: characters saved when reading every file once",
-          "content similarity threshold τc", "% of characters saved")
-    ax.legend(frameon=False)
-    fig.tight_layout()
-    fig.savefig(os.path.join(FIGS, "content_threshold_sweep.png"), dpi=200)
-    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(4.6, 2.8))
+    series = [d for d in datasets if any(r["dataset"] == d and r["saved"] > 0 for r in rows)]
+    flat = [d for d in datasets if d not in series]           # never fold: drawn once, together
+    colors = [COLORS["baseline"], COLORS["task"], COLORS["content"], COLORS["both"]]
+    markers = ["o", "s", "^", "D"]
+    groups = [(d, [d]) for d in series] + ([(", ".join(flat), flat)] if flat else [])
+    for (label, members), color, marker in zip(groups, colors, markers):
+        rs = sorted([r for r in rows if r["dataset"] == members[0]], key=lambda r: r["tau"])
+        ax.plot([r["tau"] for r in rs], [100 * r["saved"] for r in rs], marker=marker, ms=3.5, lw=1.2,
+                color=color, label=label)
+    ax.axvline(0.6, color="#777777", lw=0.6, ls=":")
+    ax.set_xlabel("content threshold $\\tau_c$")
+    ax.set_ylabel("characters saved (%)")
+    ax.set_ylim(-3, 70)
+    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.07), handletextpad=0.4, ncols=2)
+    save(fig, "content_threshold_sweep.png")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="run the threshold sweeps (no model calls)")
+    ap.add_argument("--plots", action="store_true", help="redraw all figures from saved results only")
     ap.add_argument("--datasets", default=",".join(DATASETS))
     args = ap.parse_args(argv)
     datasets = args.datasets.split(",")
     os.makedirs(FIGS, exist_ok=True)
+    if args.plots:
+        plot_results(summarize(load_rows()))
+        plot_task_sweep(json.load(open(os.path.join(RESULTS, "task_sweep.json"))), datasets)
+        corpus = [d for d in datasets if d in CORPUS]
+        plot_content_sweep(json.load(open(os.path.join(RESULTS, "content_sweep.json"))), corpus)
+        return
     if args.offline:
         rows = task_sweep(datasets)
         json.dump(rows, open(os.path.join(RESULTS, "task_sweep.json"), "w"), indent=1)

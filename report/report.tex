@@ -211,22 +211,23 @@ Dataset & Configuration & Accuracy & Reused (wrong) & Tool calls & Input tokens 
 \end{table}}{\todo{Table~2, results per dataset (rows written by analyze.py to
 report/tables/datasets.tex).}}
 
-\plot{efficiency_vs_accuracy.png}
-  {Efficiency against correctness. Each point is one dataset under one configuration, as the change
-  in input tokens and in accuracy relative to the baseline.}{fig:effacc}
+\plot[4.6in]{efficiency_vs_accuracy.png}
+  {Efficiency against correctness, as the change in input tokens and in accuracy relative to the
+  baseline. Small markers are single datasets and the large hollow markers are the totals over all
+  eight.}{fig:effacc}
 
-\plot{tokens_by_dataset.png}
+\plot[\textwidth]{tokens_by_dataset.png}
   {Mean input tokens per task for each dataset and configuration.}{fig:tokens}
 
 \plot[\textwidth]{task_threshold_sweep.png}
   {Effect of the similarity threshold on task-level reuse. Solid lines use key validation and
   MinHash, dashed lines MinHash alone. The dotted line marks the calibrated threshold.}{fig:tausweep}
 
-\plot[0.7\textwidth]{content_threshold_sweep.png}
+\plot[4.6in]{content_threshold_sweep.png}
   {Share of characters saved by content folding when every scenario file is read once, as a function
   of the content threshold.}{fig:contentsweep}
 
-\plot{overhead_vs_savings.png}
+\plot[\textwidth]{overhead_vs_savings.png}
   {Time spent on MinHash lookups and diffs against the wall-clock time saved.}{fig:overhead}
 
 \clearpage
