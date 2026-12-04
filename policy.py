@@ -130,7 +130,7 @@ class Decision:
 
 class ReusePolicy:
     def __init__(self, history, tau=None, margin=0.1, floor=0.3, cap=0.9, validate=True):
-        self.schema = schema_for(history[0])
+        self.schema = schema_for(history[0]) if history else None   # else taken from the first task
         self.index = MinHashIndex()
         self.by_key = {}           # validation key -> [record ids]
         self.validate = validate   # False only for the "MinHash alone" ablation
@@ -166,8 +166,14 @@ class ReusePolicy:
 
     def lookup(self, task):
         start = time.perf_counter()
-        key = self.schema.key(task)
-        hits = self.index.query(self.schema.text(task), extra_keys=self.by_key.get(key, ()))
+        try:
+            key, text = self.schema.key(task), self.schema.text(task)
+        except (AttributeError, KeyError, TypeError):   # no schema yet, or fields the key needs are missing
+            key, text = None, ""
+        if not text.strip():
+            return Decision(False, tau=self.tau, reason="task has no usable key or text",
+                            seconds=time.perf_counter() - start)
+        hits = self.index.query(text, extra_keys=self.by_key.get(key, ()))
         cands = [(rid, j, p["key"] == key) for rid, j, p in hits]
         valid = [(rid, j, p) for rid, j, p in hits if p["key"] == key or not self.validate]
         above = [(rid, j, p) for rid, j, p in valid if j >= self.tau]
@@ -189,6 +195,7 @@ class ReusePolicy:
 
     def record_verified(self, task, answer):
         """Index an agent answer; call only after the verifier passed it."""
+        self.schema = self.schema or schema_for(task)
         self._add(task["tid"], task, dict(answer))
 
 

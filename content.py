@@ -42,6 +42,7 @@ class ContentReuse:
         self.index = MinHashIndex(mask_numbers=True)
         self.bases = {}      # label -> list of raw lines of an output shown in full
         self.exact = {}      # sha1 of raw lines -> label
+        self.folded = set()  # labels that were shown folded: a second read shows them in full
         self.stats = []      # one dict per tool call, for the experiment log
 
     # -- the wrapped tools (same names, descriptions and parameters as the originals) --
@@ -59,7 +60,8 @@ class ContentReuse:
                        timeout="Seconds to wait before killing it")
         def bash(command, timeout="120"):
             output = core["bash"].run(command=command, timeout=timeout)
-            return self.fold("output of `%s`" % str(command)[:80], output, numbered=False, tool="bash")
+            label = "output #%d of `%s`" % (len(self.stats) + 1, str(command)[:80])   # unique per call
+            return self.fold(label, output, numbered=False, tool="bash")
 
         return [read_file, bash]
 
@@ -80,6 +82,8 @@ class ContentReuse:
         segments = None if numbered else split_segments(lines, self._paths())
         if segments:   # one output printing several files: fold each file on its own
             return self._fold_segments(output, segments)
+        if _CUT.search(output):   # bash cut the middle out: the model never saw it whole, so never a base
+            return output, {"folded": False, "reason": "truncated output"}
         folded, info = self._fold_block(label, lines)
         return ("\n".join(folded) if folded else output), info
 
@@ -89,7 +93,8 @@ class ContentReuse:
             if header is not None:
                 out.append(header)
             folded = None
-            if path and len("\n".join(body)) >= self.min_chars:
+            whole = not any(_CUT.match(line) for line in body)   # the segment bash cut into is partial
+            if path and whole and len("\n".join(body)) >= self.min_chars:
                 folded, info = self._fold_block(path, body)
             if folded:
                 n_folded += 1
@@ -111,19 +116,26 @@ class ContentReuse:
         sig = self.index.signature(text)
         hits = [h for h in self.index.query(sig=sig) if h[0] != label]
         info = {"folded": False, "est_j": hits[0][1] if hits else 0.0, "base": hits[0][0] if hits else None}
-        if hits and hits[0][1] >= self.tau:
+        if label in self.folded:   # asked for again after a fold: show it in full this time
+            info["reason"] = "re-read after fold"
+        elif hits and hits[0][1] >= self.tau:
             base = hits[0][0]
             folded = render_fold(label, base, self.bases[base], lines)
             if len(folded) <= self.max_ratio * len(text):
                 info["folded"] = True
+                self.folded.add(label)
                 return folded.split("\n"), info
             info["reason"] = "insufficient savings"
         else:
             info["reason"] = "no similar earlier output"
-        if label not in self.bases:   # shown in full: it may serve as a base from now on
-            self.bases[label] = lines
-            self.exact.setdefault(digest, label)
-            self.index.add(label, text, sig=sig)
+        base_label, k = label, 1        # shown in full: it may serve as a base from now on,
+        while base_label in self.bases:   # under a label no other base shares (a changed file
+            k += 1                        # read again becomes "path (read 2)")
+            base_label = "%s (read %d)" % (label, k)
+        self.bases[base_label] = lines
+        self.exact.setdefault(digest, base_label)
+        self.index.add(base_label, text, sig=sig)
+        self.folded.discard(label)
         return None, info
 
     def _paths(self):
@@ -131,10 +143,11 @@ class ContentReuse:
         for base, dirs, files in os.walk(self.workdir):
             dirs[:] = [d for d in dirs if not d.startswith(".")]
             paths += [os.path.relpath(os.path.join(base, f), self.workdir) for f in files]
-        return sorted(paths, key=len, reverse=True)   # longest first: logs/a-10.log before logs/a-1.log
+        return sorted(paths, key=lambda p: (-len(p), p))   # longest first: logs/a-10.log before logs/a-1.log
 
 
 _GREP_LINE = re.compile(r"^\S+:\d+[:-]")
+_CUT = re.compile(r"^\.\.\. \d+ characters cut \.\.\.$", re.M)   # the marker Spartacus's bash leaves
 
 
 def split_segments(lines, paths):

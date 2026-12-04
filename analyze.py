@@ -14,6 +14,7 @@ import glob
 import json
 import os
 import sys
+import tempfile
 from collections import defaultdict
 
 import run  # noqa: F401  (puts the submodules on sys.path)
@@ -25,8 +26,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-RESULTS = os.path.join(ROOT, "results")
+RESULTS = os.path.join(ROOT, "results")       # --results changes these, e.g. for a fresh run
 FIGS = os.path.join(RESULTS, "figures")
+RUNS = os.path.join(tempfile.gettempdir(), "minhash-agents-runs")   # run.py's default --runs
 CONFIG_ORDER = ["baseline", "task", "content", "both"]
 # Mid-tone edges carry identity (validated: adjacent pairs, and all pairs for the 3-series scatter);
 # fills are pastel tints of the same hues.
@@ -151,7 +153,7 @@ def write_latex_rows(summary):
                 fh.write("%s & %.1f\\%% & %d (%d) & %s & %s & %.1fM & %s \\\\\n" % (
                     c, 100 * t["passed"] / t["tasks"], t["reused"], t["reuse_wrong"],
                     format(int(t["tool_calls"]), ","), format(int(t["requests"]), ","),
-                    t["input_tokens"] / 1e6, format(int(t["time_s"]), ",")))
+                    t["input_tokens"] / 1e6, format(round(t["time_s"]), ",")))
     with open(os.path.join(out, "datasets.tex"), "w") as fh:
         last = None
         for s in summary:
@@ -183,7 +185,15 @@ def extra_stats(rows):
         for (c, d, t), r in by.items():
             if c == cfg:
                 total[d] += r["input_tokens"]
-        for tr in glob.glob(os.path.join(ROOT, "runs", cfg, "*", "*", "transcript.json")):
+        transcripts = glob.glob(os.path.join(RUNS, cfg, "*", "*", "transcript.json"))
+        if not transcripts:   # e.g. a fresh clone: keep the committed numbers rather than zero them
+            try:
+                out["fold_savings"][cfg] = json.load(open(os.path.join(RESULTS, "extra_stats.json")))["fold_savings"][cfg]
+                print("no %s transcripts under %s: keeping the saved fold savings" % (cfg, RUNS))
+                continue
+            except (OSError, KeyError, ValueError):
+                pass
+        for tr in transcripts:
             d, wd = tr.split(os.sep)[-3], os.path.dirname(tr)
             msgs, core, calls = json.load(open(tr)), {t.name: t for t in sp_tools.core_tools(wd)}, []
             for i, m in enumerate(msgs):
@@ -443,11 +453,15 @@ def plot_content_sweep(rows, datasets):
 
 
 def main(argv=None):
+    global RESULTS, FIGS, RUNS
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="run the threshold sweeps (no model calls)")
     ap.add_argument("--plots", action="store_true", help="redraw all figures from saved results only")
     ap.add_argument("--datasets", default=",".join(DATASETS))
+    ap.add_argument("--results", default=RESULTS, help="results folder written by run.py --out")
+    ap.add_argument("--runs", default=RUNS, help="working directories written by run.py --runs (transcripts)")
     args = ap.parse_args(argv)
+    RESULTS, FIGS, RUNS = args.results, os.path.join(args.results, "figures"), args.runs
     datasets = args.datasets.split(",")
     os.makedirs(FIGS, exist_ok=True)
     if args.plots:

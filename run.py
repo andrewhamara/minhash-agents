@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import time
 import traceback
 
@@ -49,10 +50,14 @@ def load_tasks(dataset, datasets_dir=DATASETS_DIR):
 
 
 def load_verifier(dataset, datasets_dir=DATASETS_DIR):
-    spec = importlib.util.spec_from_file_location("verify_" + dataset,
-                                                  os.path.join(datasets_dir, dataset, "verify.py"))
+    """The dataset's verify.py; a regenerated set without one borrows the bundled verifier and its own labels."""
+    path = os.path.join(datasets_dir, dataset, "verify.py")
+    if not os.path.exists(path):
+        path = os.path.join(DATASETS_DIR, dataset, "verify.py")
+    spec = importlib.util.spec_from_file_location("verify_" + dataset, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    module.HIDDEN = os.path.join(datasets_dir, dataset, "hidden")   # grade against this set's labels
     return module
 
 
@@ -185,9 +190,13 @@ def main(argv=None):
     ap.add_argument("--data-root", default=DATASETS_DIR,
                     help="folder holding <dataset>/env, verify.py and hidden/ (e.g. regenerated or held-out sets)")
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
-    ap.add_argument("--runs", default=os.path.join(ROOT, "runs"), help="per-task working directories")
+    ap.add_argument("--runs", default=os.path.join(tempfile.gettempdir(), "minhash-agents-runs"),
+                    help="per-task working directories (outside the repo, away from the datasets' hidden/)")
     args = ap.parse_args(argv)
-    provider.api_key("gemini")   # load the key file once, before threads race to load it lazily
+    try:
+        provider.api_key("gemini")   # load the key file once, before threads race to load it lazily
+    except RuntimeError as error:   # fine when every task is already done or answered by reuse
+        print("warning: %s" % error, flush=True)
     # dataset-major: all configs of a dataset run together, so a partial run still compares them
     jobs = [(d, c) for d in args.datasets.split(",") for c in args.configs.split(",")]
     with cf.ThreadPoolExecutor(max_workers=args.workers) as pool:

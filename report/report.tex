@@ -27,15 +27,12 @@
 \renewcommand{\textfraction}{0.1}
 \renewcommand{\floatpagefraction}{0.75}
 
-% Placeholders, to be removed as the report is written.
-\newcommand{\todo}[1]{{\color{gray}\itshape [TODO: #1]}}
 \graphicspath{{../results/figures/}}
-% \plot[width]{file}{caption}{label}: the figure once analyze.py has written it, a framed note until then.
+% \plot[width]{file}{caption}{label}: one figure from results/figures.
 \newcommand{\plot}[4][0.9\textwidth]{%
   \begin{figure}[ht]
   \centering
-  \IfFileExists{../results/figures/#2}{\includegraphics[width=#1]{#2}}%
-    {\fbox{\parbox[c][1.6in][c]{#1}{\centering\color{gray}\itshape figure pending: \texttt{\detokenize{#2}}}}}
+  \includegraphics[width=#1]{#2}
   \caption{#3}
   \label{#4}
   \end{figure}}
@@ -58,10 +55,11 @@ for a pointer to the earlier one plus the lines that changed.
 
 The most evident gains come from task-level reuse, which answered 89 of 280 tasks without running
 the agent and cut input tokens by 25\%, tool calls by 27\% and wall-clock time by 33\%, while
-accuracy stayed at about 96\%. None of the 176 reused answers was wrong, and that depends on also
-checking the structured fields each dataset's instructions name, since with MinHash alone 9--30\%
-of tasks would have gotten a wrong answer. Content-level reuse is lossless and shrinks a full read
-of a scenario's files by 43--64\%, but the agent rarely reads near-duplicate files, so in practice
+accuracy stayed at about 96\%. None of the 176 reused answers (89 in the task run and 87 in the
+combined run) was wrong, and that depends on also checking the structured fields each dataset's
+instructions name, since in an offline replay MinHash alone would have given 9--30\% of tasks a wrong
+answer. Content-level reuse is lossless and shrinks a full read of the files in hosts, configs and
+code by 43--64\%, but the agent rarely reads near-duplicate files, so in practice
 it saved only 1--5\% of input tokens, which is within run-to-run noise.
 
 The code is at \url{\repourl}. The Spartacus harness and the assignment datasets are git
@@ -87,7 +85,7 @@ File & Role \\
 \paragraph{MinHash and LSH.} Each text is lower-cased, split into alphanumeric tokens and turned into
 a set of word 3-shingles, each hashed to 64 bits with BLAKE2b. The signature keeps the minimum of 128
 hash functions $h_i(x) = (a_i x + b_i) \bmod (2^{61}-1)$, with coefficients from a generator seeded
-with 580, and the fraction of matching positions estimates the Jaccard similarity (mean error 0.015
+with 580, and the fraction of matching positions estimates the Jaccard similarity (mean error about 0.01
 against exact Jaccard on ticket pairs). For lookup, signatures are split into 32 bands of 4 rows,
 and two items become candidates if any band matches, which happens with probability
 $1-(1-J^{4})^{32}$ and climbs steeply around $J = 0.42$.
@@ -161,7 +159,8 @@ Every task got a fresh working directory with \texttt{INSTRUCTIONS.md}, \texttt{
 40-turn limit and the MinHash seed were the same in every configuration, and since the harness fixes
 the temperature at 0.4 without a seed, agent runs are not exactly repeatable. Accuracy comes from each
 dataset's \texttt{verify.py}, and the hidden labels were otherwise used only after the runs, to count
-true duplicates and hard negatives for the analysis, never by the policy or the content layer. Tool calls, model requests and input tokens are counted through the
+true duplicates and hard negatives and to check that folds keep answer lines in the offline content
+sweep, never by the policy or the content layer. Tool calls, model requests and input tokens are counted through the
 harness's event callback using the token counts Gemini reports, and time runs from the reuse lookup to
 the final answer, so it includes the MinHash and diff overhead, which is also logged on its own. Four
 jobs ran in parallel, one per configuration, because eight ran into Gemini's per-minute token limit,
@@ -171,7 +170,9 @@ and tasks that failed on API errors were rerun. The whole run cost about \$18.
 \section{Results}
 
 Table~\ref{tab:overall} sums up the four configurations, and Table~\ref{tab:datasets} in
-Appendix~\ref{app:datasets} breaks them down by dataset. Task reuse answered between 6 and 13 of the 35 tasks in each dataset, 32\% overall,
+Appendix~\ref{app:datasets} breaks them down by dataset, with input tokens per task in
+Figure~\ref{fig:tokens}. Task reuse answered between 7 and 13 of the 35 tasks in each dataset, 32\%
+overall,
 which puts both configurations that use it well to the left of the baseline in
 Figure~\ref{fig:effacc} while staying close to it on accuracy. The overhead is small next to that,
 with lookups taking 0.7\,s in total over 280 tasks and folding adding about 18\,s to a run that took
@@ -183,13 +184,14 @@ Section~\ref{sec:discussion}.
 All of this comes from a single run per configuration, and agent runs vary a lot. On the 191 tasks
 that the task configuration did not reuse, it ran exactly like the baseline, yet the same task's input
 tokens differed by $-37\%$ to $+77\%$ between the two runs (interquartile range) and the total over
-those tasks drifted by 8\%. Differences of a few percent between configurations, or 20--30\% within a
-single dataset, are therefore within noise. That is why content-only comes out 8\% above the baseline
+those tasks drifted by 8\%. Differences of a few percent between configurations, or even 30--100\%
+within a single dataset, are therefore within noise. The tasks that task reuse skipped account for about
+30\% of the baseline's input tokens and tool calls and 22\% of its time, which is what it saves
+directly, so part of the measured time gap is drift too. That is why content-only comes out 8\% above the baseline
 even though its folds directly removed about 1\% of its input tokens (4.7\% in the combined
 configuration, measured from the transcripts). Accuracy is noisy for the same reason, since one task
 is 2.9 points on a dataset of 35, and none of the accuracy drops trace back to a reused answer.
 
-\IfFileExists{tables/overall.tex}{%
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrrrrrr}
@@ -201,8 +203,7 @@ Configuration & Accuracy & Reused (wrong) & Tool calls & Requests & Input tokens
 \end{tabular}
 \caption{Totals over all 8 datasets, 35 tasks each.}
 \label{tab:overall}
-\end{table}}{\todo{Table~1, overall results by configuration (rows written by analyze.py to
-report/tables/overall.tex).}}
+\end{table}
 
 \begin{figure}[ht]
 \centering
@@ -216,8 +217,9 @@ report/tables/overall.tex).}}
   \caption{Change in input tokens per dataset.}
   \label{fig:effacc-datasets}
 \end{subfigure}
-\caption{Efficiency against correctness relative to the baseline. The shaded band is the run-to-run
-noise in input tokens measured on identical tasks; per-dataset accuracy is in Table~\ref{tab:datasets}.}
+\caption{Efficiency against correctness relative to the baseline. The shaded band is the $\pm$8\%
+drift in total input tokens over 191 identical tasks; noise within one dataset is much larger, and
+per-dataset accuracy is in Table~\ref{tab:datasets}.}
 \label{fig:effacc}
 \end{figure}
 
@@ -234,13 +236,13 @@ noise in input tokens measured on identical tasks; per-dataset accuracy is in Ta
 
 \paragraph{1. When is task reuse beneficial?} Which types of tasks are most suitable for
 MinHash-based reuse? When can identifying a duplicate eliminate agent execution entirely?
-Task reuse pays off when a request comes back in a slightly different form and its
-answer depends only on things a near-copy preserves, since a reused answer skips the whole run, about
-106K input tokens and 11 tool calls on average. Records with structured fields, like tickets, bugs and
+A duplicate removes the agent run entirely when its verified answer is fully determined
+by the fields the key checks and the new text is a near-copy above $\tau$, which is how every dataset
+here is built, and each such task saves about 106K input tokens and 11 tool calls on average. Records with structured fields, like tickets, bugs and
 docs, and corpus requests keyed by scenario, kind and target fit best, because those fields make
 validation cheap. In the first 35 tasks of each dataset the policy caught 89 of the 114 true
-duplicates, and 23 of the 25 it missed were paraphrases, which share only 10--40\% of their shingles
-with the original.
+duplicates, and 23 of the 25 it missed were paraphrases, which share under 40\% of their shingles with
+the original.
 
 \plot[\textwidth]{task_threshold_sweep.png}
   {Effect of the similarity threshold on task-level reuse. Solid lines use key validation and
@@ -252,18 +254,19 @@ MinHash similarity but different correct answers. How does the method prevent an
 Not on its own, since in docs task T-762104 and history record H-de0099 are the same
 report on incident INC-9696, word for word except ``closed'' versus ``under investigation'', so their
 similarity is 0.95 but their categories differ. The policy rejects that match because the status class
-is part of the docs key, while tickets hard negatives, which keep the key and change only the story at
+is part of the docs key, while tickets hard negatives that keep the key and change only the story at
 0.48--0.59 similarity, are stopped by the calibrated threshold of 0.67. None of the 56 hard negatives
-was reused, whereas MinHash alone would have handed a wrong answer to 9--30\% of tasks
+was reused, whereas in an offline replay of the full streams MinHash alone would have handed a wrong
+answer to 9--30\% of tasks
 (Figure~\ref{fig:tausweep}).
 
 \paragraph{3. How does the similarity threshold affect performance?} The tradeoff between finding
 more duplicates and matching hard negatives. Is a single threshold appropriate for every dataset?
 A lower threshold catches more paraphrases but in tickets also lets in hard
-negatives, with 8 wrong reuses at $\tau = 0.5$ and none at 0.6. Docs and the corpus datasets never
+negatives, with 8 wrong reuses over its 70 tasks at $\tau = 0.5$ and none at 0.6. Docs and the corpus datasets never
 reuse a wrong answer at any threshold once the key matches, so there a lower threshold is pure gain
 (Figure~\ref{fig:tausweep}). A single threshold doesn't fit, since 0.3 everywhere gives 9 wrong reuses
-in tickets and 0.67 everywhere gives up a sixth to a quarter of the reuse elsewhere, which is why
+in tickets and 0.67 everywhere gives up about a sixth of the correct reuse elsewhere, which is why
 $\tau$ is calibrated per dataset.
 
 \plot[4.6in]{content_threshold_sweep.png}
@@ -273,20 +276,24 @@ $\tau$ is calibrated per dataset.
 \paragraph{4. When is content-level reuse effective?} A dataset where compressing repeated tool
 outputs reduces token usage, and why the same approach may give little or no benefit on another.
 Content reuse helps when the agent reads near-copies one after another, as in code,
-where folds cut each repeated adapter to about a third of its size and removed about 5\% of input
-tokens, and a full read of a scenario shrinks by 43--64\% offline (Figure~\ref{fig:contentsweep}). Logs
-and threads get nothing, because every log line carries its own timestamp and each email is short with
+where folds cut each repeated adapter to about a sixth of its size and removed about 5\% of input
+tokens, and a full read of a code scenario shrinks by 64\% offline, against 43--54\% in hosts and
+configs (Figure~\ref{fig:contentsweep}). Logs and threads get no near-duplicate folds, because every log line carries its own timestamp and each email is short with
 its own dates, so no diff comes in under half the original. Even where folding works, the agent mostly
 greps for the line it needs instead of reading every file, which keeps the live savings small.
 
 \paragraph{5. Which optimization is more valuable?} Task-level and content-level reuse compared on
 correctness, token savings, tool calls and completion time. When would you prefer one over the
-other? Task-level reuse comes out well ahead, with no wrong answers and 25\% fewer input
-tokens, 27\% fewer tool calls and requests and a third less time, against 1--5\% of tokens for content
-reuse, which can't remove tool calls or requests at all. Task reuse is the better choice when requests
+other? Task reuse never produced a wrong answer, while content folds are lossless but not
+risk-free, since content-only accuracy was 95.0\% against 96.4\% and one failure traces to a fold, where
+every configs file was diffed against the one environment missing a key, so that key showed up in every
+diff and the agent blamed the wrong environment. Task reuse
+comes out well ahead on cost, with 25\% fewer input tokens, 27\% fewer tool calls and requests and a
+third less time, against 1--5\% of tokens for content reuse, which can't remove tool calls or requests
+at all. Task reuse is the better choice when requests
 repeat and answers depend on fields you can check, while content reuse fits streams of new tasks that
-each require reading many near-identical files. The two combine well, and the combined run was the
-cheapest at 34\% fewer tokens and 48\% less time, though part of that lead is noise.
+each require reading many near-identical files, and the combined run was the cheapest at 34\% fewer
+tokens and 48\% less time, though part of that lead is noise.
 
 \paragraph{6. What are the limitations of MinHash for agents?} Where lexical similarity fails to
 capture task equivalence or the overhead outweighs the savings, and one possible improvement.
@@ -295,24 +302,30 @@ changed word, like a status flip, changes the answer, which only the dataset's k
 overhead can also outweigh the savings, as in threads, where the content layer spent 2.7 seconds
 hashing and diffing and saved almost nothing, and most of the input is the instructions and history
 re-sent every turn, which no tool-output diff touches. One improvement would be to point MinHash at
-that history, giving the agent only the records LSH retrieves for its task rather than the whole
-30K-token file.
+that history, giving the agent only the records LSH retrieves for its task rather than the whole history
+file, which is about 30K tokens in bugs.
 
 % ---------------------------------------------------------------------------
 \section{Reproducing}
 
-The commands below reproduce every number and figure. Adding \texttt{--data-root DIR} to
-\texttt{run.py} runs the same pipeline on regenerated or held-out tasks with the dataset layout.
+The per-task results are committed in \texttt{results/raw}, so \texttt{analyze.py} rebuilds every
+table and figure without the model, and \texttt{run.py} skips tasks that are already done. A fresh run
+therefore writes to new folders, which \texttt{analyze.py} then reads with \texttt{--results} and
+\texttt{--runs}, and adding \texttt{--data-root DIR} to \texttt{run.py} runs the same pipeline on
+regenerated or held-out tasks.
 
 \begin{verbatim}
 git clone --recursive https://github.com/andrewhamara/minhash-agents
 cd minhash-agents
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-echo "GEMINI_API_KEY=..." > ~/.config/spartacus/env
 .venv/bin/python -m pytest -q tests
-.venv/bin/python run.py --limit 35 --workers 4
 .venv/bin/python analyze.py --offline
 .venv/bin/python analyze.py
+
+mkdir -p ~/.config/spartacus
+echo "GEMINI_API_KEY=..." > ~/.config/spartacus/env
+.venv/bin/python run.py --limit 35 --workers 4 --out new_results --runs new_runs
+.venv/bin/python analyze.py --results new_results --runs new_runs
 \end{verbatim}
 
 \clearpage
@@ -320,7 +333,6 @@ echo "GEMINI_API_KEY=..." > ~/.config/spartacus/env
 \appendix
 \section{Results per Dataset}\label{app:datasets}
 
-\IfFileExists{tables/datasets.tex}{%
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{llrrrrr}
@@ -332,7 +344,6 @@ Dataset & Configuration & Accuracy & Reused (wrong) & Tool calls & Input tokens 
 \end{tabular}
 \caption{Results per dataset. Overhead is the time spent on MinHash lookups and diffs.}
 \label{tab:datasets}
-\end{table}}{\todo{Table~2, results per dataset (rows written by analyze.py to
-report/tables/datasets.tex).}}
+\end{table}
 
 \end{document}
