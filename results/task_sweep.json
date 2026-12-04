@@ -1,0 +1,2882 @@
+[
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 10,
+  "reuse_wrong": 20
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 17
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 18,
+  "reuse_wrong": 16
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 21,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 19,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 14,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 16,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 17,
+  "reuse_wrong": 3
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 17,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": true,
+  "tau": 0.6703125,
+  "calibrated": true,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 8,
+  "reuse_wrong": 23
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 9,
+  "reuse_wrong": 23
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 20
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 17,
+  "reuse_wrong": 17
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 15,
+  "reuse_wrong": 17
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 11,
+  "reuse_wrong": 15
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 10,
+  "reuse_wrong": 15
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 15
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 15
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 13,
+  "reuse_wrong": 14
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 14,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 14,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 13,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 12,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 70,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "tickets",
+  "validate": false,
+  "tau": 0.6703125,
+  "calibrated": true,
+  "tasks": 70,
+  "reuse_ok": 13,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 22,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 22,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 22,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 21,
+  "reuse_wrong": 4
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 21,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 20,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 19,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 17,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 9,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 9,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": true,
+  "tau": 0.38125,
+  "calibrated": true,
+  "tasks": 60,
+  "reuse_ok": 19,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 11
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 11
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 17,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 17,
+  "reuse_wrong": 15
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 17,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 16,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 9,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 9,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "bugs",
+  "validate": false,
+  "tau": 0.38125,
+  "calibrated": true,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 24,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 24,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 24,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 24,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 23,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 22,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 19,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 60,
+  "reuse_ok": 22,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 16
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 16
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 16
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 16,
+  "reuse_wrong": 14
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 17,
+  "reuse_wrong": 14
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 14,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 15,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 13,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 12,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 60,
+  "reuse_ok": 11,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "docs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 60,
+  "reuse_ok": 18,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 8
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 4
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 2,
+  "reuse_wrong": 12
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 2,
+  "reuse_wrong": 12
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 1,
+  "reuse_wrong": 11
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 1,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 1,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 1,
+  "reuse_wrong": 12
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 2,
+  "reuse_wrong": 13
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 11
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 11
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "code",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 1,
+  "reuse_wrong": 12
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 14,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 6
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 5,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 12
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 12
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "threads",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 16,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 15,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 13,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": true,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 12,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.05,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.1,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.15,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.2,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 4,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.25,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 5,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.35,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 10
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.4,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.45,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.5,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 9
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.55,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 11,
+  "reuse_wrong": 11
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.6,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 7
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.65,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 10,
+  "reuse_wrong": 5
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.7,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 4
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.75,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 3
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.8,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 9,
+  "reuse_wrong": 2
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.85,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 8,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.9,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 1
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.95,
+  "calibrated": false,
+  "tasks": 40,
+  "reuse_ok": 7,
+  "reuse_wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "validate": false,
+  "tau": 0.3,
+  "calibrated": true,
+  "tasks": 40,
+  "reuse_ok": 6,
+  "reuse_wrong": 9
+ }
+]

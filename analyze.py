@@ -117,6 +117,80 @@ def write_tables(summary):
     print("\n".join(lines))
 
 
+def write_latex_rows(summary):
+    """Table rows for report/report.tex, read there with \\rows (like make_tables.py)."""
+    out = os.path.join(ROOT, "report", "tables")
+    os.makedirs(out, exist_ok=True)
+    totals = defaultdict(lambda: defaultdict(float))
+    for s in summary:
+        t = totals[s["config"]]
+        for k in ("tasks", "reused", "reuse_wrong", "tool_calls", "requests", "input_tokens", "time_s"):
+            t[k] += s[k]
+        t["passed"] += s["accuracy"] * s["tasks"]
+    with open(os.path.join(out, "overall.tex"), "w") as fh:
+        for c in CONFIG_ORDER:
+            t = totals.get(c)
+            if t:
+                fh.write("%s & %.1f\\%% & %d (%d) & %s & %s & %.1fM & %s \\\\\n" % (
+                    c, 100 * t["passed"] / t["tasks"], t["reused"], t["reuse_wrong"],
+                    format(int(t["tool_calls"]), ","), format(int(t["requests"]), ","),
+                    t["input_tokens"] / 1e6, format(int(t["time_s"]), ",")))
+    with open(os.path.join(out, "datasets.tex"), "w") as fh:
+        last = None
+        for s in summary:
+            if last and s["dataset"] != last:
+                fh.write("\\addlinespace\n")
+            fh.write("%s & %s & %.1f\\%% & %d (%d) & %d & %.2fM & %.2f \\\\\n" % (
+                s["dataset"] if s["dataset"] != last else "", s["config"], 100 * s["accuracy"],
+                s["reused"], s["reuse_wrong"], s["tool_calls"], s["input_tokens"] / 1e6,
+                s["lookup_s"] + s["content_s"]))
+            last = s["dataset"]
+
+
+def extra_stats(rows):
+    """Noise floor (same task, identical settings) and the token savings attributable to folds."""
+    import statistics
+    from spartacus import tools as sp_tools
+    by = {(r["config"], r["dataset"], r["tid"]): r for r in rows}
+    diffs, same, base = [], 0, 0
+    for (c, d, t), r in by.items():
+        if c == "task" and not r["reused"] and ("baseline", d, t) in by:
+            b = by[("baseline", d, t)]["input_tokens"]
+            diffs.append((r["input_tokens"] - b) / max(1, b))
+            same, base = same + r["input_tokens"], base + b
+    q = statistics.quantiles(diffs, n=4)
+    out = {"noise_floor": {"tasks": len(diffs), "median": statistics.median(diffs), "q1": q[0], "q3": q[2],
+                           "aggregate": same / base - 1}, "fold_savings": {}}
+    for cfg in ("content", "both"):
+        saved, total = defaultdict(int), defaultdict(int)
+        for (c, d, t), r in by.items():
+            if c == cfg:
+                total[d] += r["input_tokens"]
+        for tr in glob.glob(os.path.join(ROOT, "runs", cfg, "*", "*", "transcript.json")):
+            d, wd = tr.split(os.sep)[-3], os.path.dirname(tr)
+            msgs, core, calls = json.load(open(tr)), {t.name: t for t in sp_tools.core_tools(wd)}, []
+            for i, m in enumerate(msgs):
+                if m["role"] == "assistant":
+                    calls += m.get("tool_calls") or []
+                elif m["role"] == "tool":
+                    call = calls.pop(0) if calls else None
+                    if call and (m["text"].startswith("[reuse]") or "\n[reuse] " in m["text"]):
+                        args = {k: v for k, v in call["args"].items() if k in ("path", "command", "timeout")}
+                        orig = core[call["name"]].run(**args)   # re-run the tool: the original output
+                        later = sum(1 for x in msgs[i + 1:] if x["role"] == "assistant")
+                        saved[d] += max(0, len(orig) - len(m["text"])) // 4 * later
+        out["fold_savings"][cfg] = {d: {"tokens_saved": saved[d], "share": saved[d] / (saved[d] + total[d])}
+                                    for d in sorted(total)}
+        tot_s, tot_t = sum(saved.values()), sum(total.values())
+        out["fold_savings"][cfg]["all"] = {"tokens_saved": tot_s, "share": tot_s / (tot_s + tot_t)}
+    json.dump(out, open(os.path.join(RESULTS, "extra_stats.json"), "w"), indent=1)
+    nf = out["noise_floor"]
+    print("noise floor: %d tasks, median %+.0f%%, IQR %+.0f%%..%+.0f%%, aggregate %+.1f%%" % (
+        nf["tasks"], 100 * nf["median"], 100 * nf["q1"], 100 * nf["q3"], 100 * nf["aggregate"]))
+    for cfg in ("content", "both"):
+        print("fold savings %-7s %.1f%% of input tokens" % (cfg, 100 * out["fold_savings"][cfg]["all"]["share"]))
+
+
 def plot_results(summary):
     os.makedirs(FIGS, exist_ok=True)
     by = {(s["dataset"], s["config"]): s for s in summary}
@@ -145,8 +219,9 @@ def plot_results(summary):
         ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=40, color=COLORS[c], label=c,
                    edgecolors="white", linewidths=1.5, zorder=3)
         if c == "both":
-            for x, y, d in pts:
-                ax.annotate(d, (x, y), xytext=(4, 4), textcoords="offset points", fontsize=8, color=MUTED)
+            for k, (x, y, d) in enumerate(sorted(pts)):
+                ax.annotate(d, (x, y), xytext=(0, 9 if k % 2 == 0 else -13), textcoords="offset points",
+                            fontsize=8, color=MUTED, ha="center")
     ax.axhline(0, color="#999999", linewidth=1)
     ax.axvline(0, color="#999999", linewidth=1)
     style(ax, "Efficiency vs correctness (each point = one dataset)",
@@ -165,8 +240,9 @@ def plot_results(summary):
         ax.bar([x + 0.2 for x in xs], over, 0.36, color=COLORS["baseline"], label="MinHash + diff overhead (s)")
         ax.set_xticks(list(xs), datasets)
         ax.set_yscale("symlog", linthresh=1)
+        ax.set_ylim(0, max(saved + over) * 4)
         style(ax, "Computational overhead vs time saved (both mechanisms)", ylabel="seconds (symlog)")
-        ax.legend(frameon=False, loc="upper left")
+        ax.legend(frameon=False, loc="upper center", ncols=2, bbox_to_anchor=(0.5, -0.12))
         fig.tight_layout()
         fig.savefig(os.path.join(FIGS, "overhead_vs_savings.png"), dpi=200)
     plt.close("all")
@@ -313,7 +389,9 @@ def main(argv=None):
         sys.exit("no results in results/raw/ yet; run run.py first")
     summary = summarize(rows)
     write_tables(summary)
+    write_latex_rows(summary)
     plot_results(summary)
+    extra_stats(rows)
 
 
 if __name__ == "__main__":

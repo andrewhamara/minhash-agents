@@ -1,0 +1,87 @@
+{
+ "noise_floor": {
+  "tasks": 191,
+  "median": 0.04647983595352016,
+  "q1": -0.36888425220019794,
+  "q3": 0.7673537566082899,
+  "aggregate": 0.07781841881012808
+ },
+ "fold_savings": {
+  "content": {
+   "bugs": {
+    "tokens_saved": 1356,
+    "share": 0.00011637618963757571
+   },
+   "code": {
+    "tokens_saved": 108314,
+    "share": 0.05152134815320079
+   },
+   "configs": {
+    "tokens_saved": 58801,
+    "share": 0.02474962476334626
+   },
+   "docs": {
+    "tokens_saved": 92342,
+    "share": 0.02332507770437102
+   },
+   "hosts": {
+    "tokens_saved": 26172,
+    "share": 0.010536007081974498
+   },
+   "logs": {
+    "tokens_saved": 31464,
+    "share": 0.009602493278956641
+   },
+   "threads": {
+    "tokens_saved": 1121,
+    "share": 0.00027229840990845573
+   },
+   "tickets": {
+    "tokens_saved": 16879,
+    "share": 0.006452809126219531
+   },
+   "all": {
+    "tokens_saved": 336449,
+    "share": 0.010326159999206929
+   }
+  },
+  "both": {
+   "bugs": {
+    "tokens_saved": 648695,
+    "share": 0.10007326215277805
+   },
+   "code": {
+    "tokens_saved": 66150,
+    "share": 0.039213431326403946
+   },
+   "configs": {
+    "tokens_saved": 238125,
+    "share": 0.08502845708299099
+   },
+   "docs": {
+    "tokens_saved": 404,
+    "share": 0.00020532482488943462
+   },
+   "hosts": {
+    "tokens_saved": 2815,
+    "share": 0.0019633745211877058
+   },
+   "logs": {
+    "tokens_saved": 3376,
+    "share": 0.0014792581800655063
+   },
+   "threads": {
+    "tokens_saved": 0,
+    "share": 0.0
+   },
+   "tickets": {
+    "tokens_saved": 5637,
+    "share": 0.0027630565081082988
+   },
+   "all": {
+    "tokens_saved": 965202,
+    "share": 0.046739477828333015
+   }
+  }
+ }
+}
