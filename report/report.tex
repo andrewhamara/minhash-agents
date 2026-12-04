@@ -9,6 +9,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
 \usepackage{graphicx}
+\usepackage{subcaption}
 \usepackage{needspace}
 \usepackage{xcolor}
 \setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
@@ -203,10 +204,22 @@ Configuration & Accuracy & Reused (wrong) & Tool calls & Requests & Input tokens
 \end{table}}{\todo{Table~1, overall results by configuration (rows written by analyze.py to
 report/tables/overall.tex).}}
 
-\plot[4.6in]{efficiency_vs_accuracy.png}
-  {Efficiency against correctness relative to the baseline. Small markers are single datasets,
-  large markers are totals over all eight, and the shaded band is the run-to-run noise in input tokens
-  measured on identical tasks.}{fig:effacc}
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+  \centering\includegraphics[width=3.1in]{efficiency_overall.png}
+  \caption{Totals over all eight datasets.}
+  \label{fig:effacc-overall}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+  \centering\includegraphics[width=3.1in]{efficiency_by_dataset.png}
+  \caption{Change in input tokens per dataset.}
+  \label{fig:effacc-datasets}
+\end{subfigure}
+\caption{Efficiency against correctness relative to the baseline. The shaded band is the run-to-run
+noise in input tokens measured on identical tasks; per-dataset accuracy is in Table~\ref{tab:datasets}.}
+\label{fig:effacc}
+\end{figure}
 
 \plot[\textwidth]{tokens_by_dataset.png}
   {Mean input tokens per task for each dataset and configuration, with the change from the
@@ -221,16 +234,13 @@ report/tables/overall.tex).}}
 
 \paragraph{1. When is task reuse beneficial?} Which types of tasks are most suitable for
 MinHash-based reuse? When can identifying a duplicate eliminate agent execution entirely?
-Task reuse helps most when the same request comes back in a slightly
-different form and its answer depends only on things a near-copy preserves, which is how every dataset
-here is built. A reused answer skips the agent entirely, so each one saves a whole run, about 106K input
-tokens and 11 tool calls on average. In the first 35 tasks of each dataset the policy caught 89 of the
-114 true duplicates, and 23 of the 25 it missed were paraphrases, which share only 10--40\% of their
-shingles with the original and so look like new tasks to MinHash. Exact copies, reformatted copies,
-reordered paragraphs and copies with typos were all caught, apart from two tickets duplicates that fell
-just under that dataset's strict threshold. Records with structured fields, like tickets, bugs and
-docs, and corpus requests keyed by scenario, kind and target are the best fit, since those fields make
-validation cheap and reliable.
+Task reuse pays off when a request comes back in a slightly different form and its
+answer depends only on things a near-copy preserves, since a reused answer skips the whole run, about
+106K input tokens and 11 tool calls on average. Records with structured fields, like tickets, bugs and
+docs, and corpus requests keyed by scenario, kind and target fit best, because those fields make
+validation cheap. In the first 35 tasks of each dataset the policy caught 89 of the 114 true
+duplicates, and 23 of the 25 it missed were paraphrases, which share only 10--40\% of their shingles
+with the original.
 
 \plot[\textwidth]{task_threshold_sweep.png}
   {Effect of the similarity threshold on task-level reuse. Solid lines use key validation and
@@ -239,75 +249,54 @@ validation cheap and reliable.
 
 \paragraph{2. Is high similarity sufficient for safe reuse?} Discuss a case where two tasks have high
 MinHash similarity but different correct answers. How does the method prevent an incorrect reuse?
-Not on its own, as a pair from docs shows: task T-762104
-and history record H-de0099 are the same report on incident INC-9696, word for word, except that one
-calls the incident closed and the other says it is under investigation. Their estimated similarity is 0.95, yet one is
-\texttt{incident-resolved} and the other \texttt{incident-open}. The policy rejects the match because
-the status class is part of the docs key, so the two records have different keys however similar the
-text is. Tickets is harder, since its hard negatives often keep the same product, error code and
-platform and change only the story, at 0.48--0.59 similarity, so they pass the key check and are
-stopped by the calibrated threshold of 0.67 instead. None of the 56 hard negatives in the first 35 tasks
-of each dataset was reused, while Figure~\ref{fig:tausweep} shows that MinHash alone would have handed a
-wrong answer to 9--30\% of tasks.
+Not on its own, since in docs task T-762104 and history record H-de0099 are the same
+report on incident INC-9696, word for word except ``closed'' versus ``under investigation'', so their
+similarity is 0.95 but their categories differ. The policy rejects that match because the status class
+is part of the docs key, while tickets hard negatives, which keep the key and change only the story at
+0.48--0.59 similarity, are stopped by the calibrated threshold of 0.67. None of the 56 hard negatives
+was reused, whereas MinHash alone would have handed a wrong answer to 9--30\% of tasks
+(Figure~\ref{fig:tausweep}).
 
 \paragraph{3. How does the similarity threshold affect performance?} The tradeoff between finding
 more duplicates and matching hard negatives. Is a single threshold appropriate for every dataset?
-Lowering the threshold catches more
-paraphrased duplicates, but in tickets it also lets in the hard negatives whose story was changed. With
-the key check on, tickets has 8 wrong reuses at $\tau = 0.5$ and none at 0.6, so the calibrated 0.67
-gives up two correct reuses for some margin. Bugs needs about 0.4 before wrong reuses disappear, while
-docs and the five corpus datasets never reuse a wrong answer at any threshold once the key matches, so
-for them a lower threshold is pure gain, from 12 to 16 correct reuses in each corpus dataset at
-$\tau = 0.1$ (Figure~\ref{fig:tausweep}). A single threshold doesn't fit, since 0.3 everywhere would give
-9 wrong reuses in tickets and 0.67 everywhere would give up between a sixth and a quarter of the reuse in
-docs and the corpus datasets, which is why the threshold is calibrated per dataset from how often
-matching keys disagree in history.
+A lower threshold catches more paraphrases but in tickets also lets in hard
+negatives, with 8 wrong reuses at $\tau = 0.5$ and none at 0.6. Docs and the corpus datasets never
+reuse a wrong answer at any threshold once the key matches, so there a lower threshold is pure gain
+(Figure~\ref{fig:tausweep}). A single threshold doesn't fit, since 0.3 everywhere gives 9 wrong reuses
+in tickets and 0.67 everywhere gives up a sixth to a quarter of the reuse elsewhere, which is why
+$\tau$ is calibrated per dataset.
 
 \plot[4.6in]{content_threshold_sweep.png}
   {Share of characters saved by content folding when every scenario file is read once,
-  as a function of the content threshold.}{fig:contentsweep}
+  as a function of the content threshold. The dotted line marks the threshold used in the runs.}{fig:contentsweep}
 
 \paragraph{4. When is content-level reuse effective?} A dataset where compressing repeated tool
 outputs reduces token usage, and why the same approach may give little or no benefit on another.
-Content reuse works when the agent reads near-copies of
-the same file one after another, which happens most in code, where it opens one payment adapter after
-another, and in configs and hosts. There a fold cuts a repeated file to around a third of its size, and
-in the offline replay a full read of every file shrinks by 43--64\% (Figure~\ref{fig:contentsweep}). In
-the live runs the folds removed only about 5\% of input tokens in code and up to 8.5\% in configs,
-because the agent usually greps for the line it needs or reads one or two files rather than all of them.
-Logs and threads get nothing from diffs, since every log line carries its own timestamp and request id
-and each email is short with its own dates and numbers, so no fold comes in under half the original and
-the tool returns the original output. The savings that did show up there came from the agent re-reading
-a file it had already seen, like \texttt{history.jsonl} in bugs, where three repeated reads account for
-most of that dataset's 10\% in the combined run.
+Content reuse helps when the agent reads near-copies one after another, as in code,
+where folds cut each repeated adapter to about a third of its size and removed about 5\% of input
+tokens, and a full read of a scenario shrinks by 43--64\% offline (Figure~\ref{fig:contentsweep}). Logs
+and threads get nothing, because every log line carries its own timestamp and each email is short with
+its own dates, so no diff comes in under half the original. Even where folding works, the agent mostly
+greps for the line it needs instead of reading every file, which keeps the live savings small.
 
 \paragraph{5. Which optimization is more valuable?} Task-level and content-level reuse compared on
 correctness, token savings, tool calls and completion time. When would you prefer one over the
-other? Task-level reuse comes out well ahead, since it never produced
-a wrong answer and, by skipping whole runs, cut tool calls and model requests by 27\%, time by a third
-and input tokens by 25\%, against 1--5\% for content reuse. Content reuse only shortens what the
-agent reads, so it can't reduce tool calls or requests, and its savings are capped by how much of the
-context is repeated tool output, which is small next to the instructions and history the agent carries
-every turn. Task reuse is the better choice when requests repeat and answers are determined by fields you
-can check, while content reuse fits when every task is new but the agent has to read through many
-near-identical files, like reviewing copies of the same adapter or comparing environment configs. The two
-combine well, and the combined run was the cheapest at 34\% fewer tokens and 48\% less time, although
-part of its lead over task-only is noise.
+other? Task-level reuse comes out well ahead, with no wrong answers and 25\% fewer input
+tokens, 27\% fewer tool calls and requests and a third less time, against 1--5\% of tokens for content
+reuse, which can't remove tool calls or requests at all. Task reuse is the better choice when requests
+repeat and answers depend on fields you can check, while content reuse fits streams of new tasks that
+each require reading many near-identical files. The two combine well, and the combined run was the
+cheapest at 34\% fewer tokens and 48\% less time, though part of that lead is noise.
 
 \paragraph{6. What are the limitations of MinHash for agents?} Where lexical similarity fails to
 capture task equivalence or the overhead outweighs the savings, and one possible improvement.
-MinHash only sees words, so it misses duplicates
-that are reworded, which were nearly all of the 25 missed duplicates, and it can't tell that a single
-changed word matters, as with the docs status flip at 0.95. The key check covers the second problem only
-because each dataset names its key fields, and a task without clear structured fields would have nothing
-to fall back on but the threshold. The overhead was small overall, under 20 seconds against more than an
-hour of agent time, but it can still outweigh the savings, as in threads, where the content layer spent
-2.7 seconds hashing and diffing outputs and saved almost nothing, since short emails never fold.
-Content reuse also rarely pays for itself when most of the input is the instructions and history being
-re-sent every turn, which no tool-output diff touches. One improvement
-would be to point MinHash at that history instead, giving the agent only the few records LSH retrieves
-for its task rather than the whole file, which is about 30K tokens re-sent every turn in bugs. Pairing
-the key check with embedding-based retrieval would also help catch paraphrases.
+MinHash only sees words, so it misses reworded duplicates and can't tell that one
+changed word, like a status flip, changes the answer, which only the dataset's key fields catch. Its
+overhead can also outweigh the savings, as in threads, where the content layer spent 2.7 seconds
+hashing and diffing and saved almost nothing, and most of the input is the instructions and history
+re-sent every turn, which no tool-output diff touches. One improvement would be to point MinHash at
+that history, giving the agent only the records LSH retrieves for its task rather than the whole
+30K-token file.
 
 % ---------------------------------------------------------------------------
 \section{Reproducing}
