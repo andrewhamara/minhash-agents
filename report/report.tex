@@ -20,6 +20,12 @@
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{0.4ex \@plus 0.2ex}{-0.6em}{\normalfont\normalsize\bfseries}}
 \makeatother
 
+% Let large figures share a page with text, so they stay near the paragraphs that cite them.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
 % Placeholders, to be removed as the report is written.
 \newcommand{\todo}[1]{{\color{gray}\itshape [TODO: #1]}}
 \graphicspath{{../results/figures/}}
@@ -162,8 +168,8 @@ and tasks that failed on API errors were rerun. The whole run cost about \$18.
 % ---------------------------------------------------------------------------
 \section{Results}
 
-Table~\ref{tab:overall} sums up the four configurations and Table~\ref{tab:datasets} breaks them
-down by dataset. Task reuse answered between 6 and 13 of the 35 tasks in each dataset, 32\% overall,
+Table~\ref{tab:overall} sums up the four configurations, and Table~\ref{tab:datasets} in
+Appendix~\ref{app:datasets} breaks them down by dataset. Task reuse answered between 6 and 13 of the 35 tasks in each dataset, 32\% overall,
 which puts both configurations that use it well to the left of the baseline in
 Figure~\ref{fig:effacc} while staying close to it on accuracy. The overhead is small next to that,
 with lookups taking 0.7\,s in total over 280 tasks and folding adding about 18\,s to a run that took
@@ -196,21 +202,6 @@ Configuration & Accuracy & Reused (wrong) & Tool calls & Requests & Input tokens
 \end{table}}{\todo{Table~1, overall results by configuration (rows written by analyze.py to
 report/tables/overall.tex).}}
 
-\IfFileExists{tables/datasets.tex}{%
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{llrrrrr}
-\toprule
-Dataset & Configuration & Accuracy & Reused (wrong) & Tool calls & Input tokens & Overhead (s) \\
-\midrule
-\rows tables/datasets.tex
-\bottomrule
-\end{tabular}
-\caption{Results per dataset. Overhead is the time spent on MinHash lookups and diffs.}
-\label{tab:datasets}
-\end{table}}{\todo{Table~2, results per dataset (rows written by analyze.py to
-report/tables/datasets.tex).}}
-
 \plot[4.6in]{efficiency_vs_accuracy.png}
   {Efficiency against correctness relative to the baseline. Small markers are single datasets,
   large markers are totals over all eight, and the shaded band is the run-to-run noise in input tokens
@@ -220,20 +211,10 @@ report/tables/datasets.tex).}}
   {Mean input tokens per task for each dataset and configuration, with the change from the
   baseline in percent above each bar.}{fig:tokens}
 
-\plot[\textwidth]{task_threshold_sweep.png}
-  {Effect of the similarity threshold on task-level reuse. Solid lines use key validation and
-  MinHash, dashed lines MinHash alone, and the red area marks the wrong answers that skipping the key check
-  would cause. The gray region is where the calibrated threshold allows reuse.}{fig:tausweep}
-
-\plot[4.6in]{content_threshold_sweep.png}
-  {Share of characters saved by content folding when every scenario file is read once,
-  as a function of the content threshold.}{fig:contentsweep}
-
 \plot[\textwidth]{overhead_vs_savings.png}
   {Wall-clock time saved by the combined configuration against the time spent on MinHash
   lookups and diffs, with the ratio of the two above each dataset.}{fig:overhead}
 
-\clearpage
 % ---------------------------------------------------------------------------
 \section{Discussion}\label{sec:discussion}
 
@@ -249,6 +230,11 @@ reordered paragraphs and copies with typos were all caught, apart from two ticke
 just under that dataset's strict threshold. Records with structured fields, like tickets, bugs and
 docs, and corpus requests keyed by scenario, kind and target are the best fit, since those fields make
 validation cheap and reliable.
+
+\plot[\textwidth]{task_threshold_sweep.png}
+  {Effect of the similarity threshold on task-level reuse. Solid lines use key validation and
+  MinHash, dashed lines MinHash alone, and the red area marks the wrong answers that skipping the key check
+  would cause. The gray region is where the calibrated threshold allows reuse.}{fig:tausweep}
 
 \paragraph{2. Is high similarity sufficient for safe reuse?} Discuss a case where two tasks have high
 MinHash similarity but different correct answers. How does the method prevent an incorrect reuse?
@@ -275,6 +261,10 @@ $\tau = 0.1$ (Figure~\ref{fig:tausweep}). A single threshold doesn't fit, since 
 9 wrong reuses in tickets and 0.67 everywhere would give up between a sixth and a quarter of the reuse in
 docs and the corpus datasets, which is why the threshold is calibrated per dataset from how often
 matching keys disagree in history.
+
+\plot[4.6in]{content_threshold_sweep.png}
+  {Share of characters saved by content folding when every scenario file is read once,
+  as a function of the content threshold.}{fig:contentsweep}
 
 \paragraph{4. When is content-level reuse effective?} A dataset where compressing repeated tool
 outputs reduces token usage, and why the same approach may give little or no benefit on another.
@@ -329,5 +319,25 @@ echo "GEMINI_API_KEY=..." > ~/.config/spartacus/env
 .venv/bin/python analyze.py --offline
 .venv/bin/python analyze.py
 \end{verbatim}
+
+\clearpage
+% ---------------------------------------------------------------------------
+\appendix
+\section{Results per Dataset}\label{app:datasets}
+
+\IfFileExists{tables/datasets.tex}{%
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Configuration & Accuracy & Reused (wrong) & Tool calls & Input tokens & Overhead (s) \\
+\midrule
+\rows tables/datasets.tex
+\bottomrule
+\end{tabular}
+\caption{Results per dataset. Overhead is the time spent on MinHash lookups and diffs.}
+\label{tab:datasets}
+\end{table}}{\todo{Table~2, results per dataset (rows written by analyze.py to
+report/tables/datasets.tex).}}
 
 \end{document}

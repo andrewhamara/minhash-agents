@@ -28,11 +28,14 @@ mkdir -p ~/.config/spartacus && echo "GEMINI_API_KEY=..." > ~/.config/spartacus/
 .venv/bin/python -m pytest -q tests                       # estimator, LSH, policy safety, lossless folds
 .venv/bin/python analyze.py --offline                     # threshold sweeps, no model calls
 
-# all experiments: 4 configs x 8 datasets, every incoming task, gemini-3.5-flash-lite
-.venv/bin/python run.py --datasets tickets,bugs,docs,hosts,configs,code,threads,logs \
-                        --configs baseline,task,content,both --workers 8
-.venv/bin/python analyze.py                               # results/summary.md, results/figures/*.png
+# the reported experiments: 4 configs x 8 datasets x first 35 tasks, gemini-3.5-flash-lite
+.venv/bin/python run.py --limit 35 --workers 4
+.venv/bin/python analyze.py                               # results/summary.md, figures, report tables
+.venv/bin/python analyze.py --plots                       # redraw figures only, from saved results
 ```
+
+The write-up is `report/report.pdf` (source `report/report.tex`, built with `tectonic report.tex`).
+Four parallel jobs keep the run under Gemini's per-minute token limit.
 
 `run.py` is resumable: rerunning skips finished tasks and retries tasks that hit an API error.
 Use `--limit N` for a quick pilot on the first N tasks of each dataset.
