@@ -1,0 +1,261 @@
+% COMP 580 Assignment 2 -- report
+% Build:  cd report && tectonic report.tex
+\documentclass[10pt]{article}
+
+% ============================================================================
+%  STYLE KNOBS -- everything about the look lives in this block
+% ============================================================================
+\usepackage{fontspec}
+\setmainfont{XCharter}[
+  Extension = .otf, UprightFont = *-Roman, BoldFont = *-Bold,
+  ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic]
+\setmonofont{IBMPlexMono}[
+  Extension = .otf, UprightFont = *-Regular, BoldFont = *-SemiBold,
+  ItalicFont = *-Italic, BoldItalicFont = *-SemiBoldItalic, Scale = 0.86]
+\newfontfamily\headfont{IBMPlexMono}[
+  Extension = .otf, UprightFont = *-Medium, BoldFont = *-Bold, Scale = 0.92]
+
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{A8492B}   % rust: section numbers, rules, links
+\definecolor{ink}{HTML}{1E1E1E}      % body text
+\definecolor{muted}{HTML}{6E6A64}    % margin notes, captions, metadata
+\definecolor{paper}{HTML}{F6F1E7}    % placeholder fill
+\color{ink}
+
+% wide left margin for section numbers and margin notes
+\usepackage[letterpaper, top=0.9in, bottom=1in, left=1.85in, right=0.85in,
+            marginparwidth=1.25in, marginparsep=0.2in, reversemarginpar]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.08}
+% ============================================================================
+
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs, tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent}
+
+% ---- document facts ----
+\newcommand{\course}{COMP 580}
+\newcommand{\assignment}{Assignment 2}
+\newcommand{\reporttitle}{MinHash for efficient agent trajectories}
+\newcommand{\authorname}{Andrew Hamara}
+\newcommand{\netid}{ah315}
+\newcommand{\repourl}{https://github.com/andrewhamara/minhash-agents}   % TODO: confirm once pushed
+\newcommand{\repolabel}{github.com/andrewhamara/minhash-agents}
+
+% ---- section numbers hang in the left margin, headings in mono ----
+\titleformat{\section}
+  {\headfont\large\bfseries}
+  {\llap{\color{accent}\thesection\hspace{0.9em}}}{0pt}{}
+  [\vspace{-0.45em}{\color{accent}\rule{\linewidth}{0.5pt}}]
+\titleformat{\subsection}
+  {\headfont\normalsize}
+  {\llap{\color{muted}\thesubsection\hspace{0.9em}}}{0pt}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.25em}
+
+% ---- captions and lists ----
+\captionsetup{font={small,color=muted}, labelfont={sf,bf,color=accent}, labelsep=quad,
+              justification=raggedright, singlelinecheck=false}
+\setlist{leftmargin=1.2em, itemsep=0.15em, topsep=0.3em}
+
+% ---- header / footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\headfont\small\color{muted}\course\ / \assignment\quad\textcolor{accent}{\thepage}}
+
+% ---- margin notes: short facts that sit beside the paragraph they belong to ----
+\newcommand{\side}[1]{\marginpar{\raggedleft\footnotesize\color{muted}#1}}
+
+% ---- placeholders: dashed paper box, impossible to miss ----
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\newtcolorbox{placeholderbox}{enhanced, colback=paper, colframe=accent!60, boxrule=0.6pt,
+  arc=0pt, borderline={0.4pt}{1.6pt}{accent!35, dashed}, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fontupper=\small\color{muted}}
+\newcommand{\todo}[1]{\begin{placeholderbox}\headfont TODO\quad\normalfont #1\end{placeholderbox}}
+\newcommand{\tbd}[1]{\colorbox{paper}{\headfont\footnotesize\color{accent}#1?}}  % inline value to confirm
+
+% ---- figures: include the PNG once analyze.py has written it, else a placeholder ----
+\graphicspath{{../results/figures/}}
+\newcommand{\plot}[4][\linewidth]{% [width]{file}{caption}{label}
+  \begin{figure}[t]
+    \IfFileExists{../results/figures/#2}
+      {\includegraphics[width=#1]{#2}}
+      {\begin{placeholderbox}\centering\headfont figure pending\\[2pt]
+         \normalfont\ttfamily results/figures/\detokenize{#2}\end{placeholderbox}}
+    \caption{#3}\label{#4}
+  \end{figure}}
+
+% ---- the six discussion questions ----
+\newcounter{question}
+\newenvironment{question}[1]
+  {\refstepcounter{question}\par\vspace{0.8em}
+   \noindent\llap{\headfont\bfseries\color{accent}Q\thequestion\hspace{0.9em}}%
+   {\headfont\bfseries #1}\par\vspace{0.2em}}
+  {\par}
+
+% ============================================================================
+\begin{document}
+
+% ---- header block (left-aligned, no \maketitle) ----
+\thispagestyle{fancy}
+{\headfont\small\color{muted}\course\ \,/\, \assignment}\par\vspace{0.1em}
+{\headfont\LARGE\bfseries \reporttitle}\par\vspace{0.5em}
+{\color{accent}\rule{\linewidth}{1.2pt}}\par\vspace{0.15em}
+{\small
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+  \headfont\color{muted}author & \authorname\ (\texttt{\netid}) \\
+  \headfont\color{muted}code   & \href{\repourl}{\texttt{\repolabel}} \\
+  \headfont\color{muted}model  & \texttt{gemini-3.5-flash-lite} via the Spartacus harness \\
+\end{tabular}}
+\vspace{0.6em}
+
+\todo{One-paragraph abstract: what was built (MinHash/LSH, task-level reuse, content-level reuse),
+the headline numbers (accuracy kept, \% input tokens saved, number of wrong reuses), and the one-line
+takeaway on which optimization mattered more.}
+
+% ============================================================================
+\section{Implementation}
+
+The three modules the assignment asks for are \texttt{minhash.py}, \texttt{policy.py} and
+\texttt{content.py}. Two small scripts drive the experiments (\texttt{run.py}) and produce every
+table and figure here (\texttt{analyze.py}). The Spartacus harness and the dataset repository are
+git submodules pinned to fixed commits; neither is modified.
+
+\subsection{MinHash and LSH}
+\side{128 hashes\\ 3-word shingles\\ 32 bands $\times$ 4 rows}
+\todo{Shingling (lower-case alphanumeric tokens, word 3-grams), the universal hash family
+$h_i(x) = (a_i x + b_i) \bmod (2^{61}-1)$ over a 64-bit BLAKE2b shingle hash, seed 580, the estimator,
+and the banding S-curve $1-(1-J^{4})^{32}$ with its knee near 0.42. Mention the measured estimator
+error (mean $|\hat J - J| \approx 0.015$).}
+
+\subsection{Task-level reuse policy}
+\side{reuse only if:\\ key matches \emph{and}\\ $\hat J \ge \tau_d$}
+\todo{The three tests (LSH retrieval + key blocking, key validation, similarity threshold),
+the per-dataset key table, and the history-based calibration of $\tau_d$ (max similarity of a
+same-key / different-answer history pair + 0.1, floor 0.3). Answers are indexed only after the
+verifier passes.}
+
+\begin{table}[h]
+\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+schema & validation key (necessary) & calibrated $\tau_d$ \\
+\midrule
+tickets & product, error code, platform & \tbd{0.67} \\
+bugs    & exception, top frame, version series & \tbd{0.38} \\
+docs    & identifier + status class & \tbd{0.30} \\
+corpus  & scenario, kind, target & \tbd{0.30} \\
+\bottomrule
+\end{tabularx}
+\caption{Validation keys and the thresholds calibrated from \texttt{history.jsonl}.}
+\label{tab:keys}
+\end{table}
+
+\subsection{Content-level reuse}
+\side{lossless:\\ every fold expands back to the exact original}
+\todo{Wrapping \texttt{read\_file}/\texttt{bash} via \texttt{extra\_tools}; number-masked
+shingles for detection, exact unmasked line diff for the payload; one-hop bases; per-file segments
+of multi-file outputs; the savings gate (fold $\le$ 50\% of original, else return the original).
+Include a short example fold below.}
+
+\begin{Verbatim}[fontsize=\footnotesize, formatcom=\color{muted}, frame=leftline, rulecolor=\color{accent}, framesep=6pt]
+[reuse] config/prod-eu.yaml = config/dev.yaml (shown in full earlier) except ...
+~ 27:   replicas: 6
+- base 36: cache.max_entries: 5000
+\end{Verbatim}
+
+% ============================================================================
+\section{Experimental setup}
+
+\todo{Datasets used (tickets, bugs, docs, hosts, configs, code, threads, logs; citations and
+revisions dropped and why), first 35 tasks by \texttt{seq} per dataset, the four configurations,
+fixed settings (model, prompt, \texttt{max\_turns}=40, temperature 0.4 fixed by the harness, MinHash
+seed), the metrics and how each is measured (\texttt{on\_event} counters, wall time including lookup
+and fold overhead), and the API constraints we hit (rate limits, budget).}
+
+% ============================================================================
+\section{Results}
+
+\todo{Main results table, generated from \texttt{results/summary.md}: per configuration totals
+(accuracy, reused / wrong, tool calls, requests, input tokens, time, MinHash overhead), then a
+per-dataset breakdown.}
+
+\plot{efficiency_vs_accuracy.png}
+  {Efficiency vs.\ correctness: change in input tokens and in accuracy relative to the baseline, one
+   point per dataset and configuration.}{fig:effacc}
+
+\plot{tokens_by_dataset.png}
+  {Mean input tokens per task for each dataset and configuration.}{fig:tokens}
+
+\plot{task_threshold_sweep.png}
+  {Impact of the similarity threshold on task-level reuse. Solid: key validation + MinHash;
+   dashed: MinHash alone. The dotted line is the calibrated $\tau_d$.}{fig:tausweep}
+
+\plot[0.75\linewidth]{content_threshold_sweep.png}
+  {Content folding: share of characters saved when every scenario file is read once, as a function
+   of the content threshold $\tau_c$.}{fig:contentsweep}
+
+\plot{overhead_vs_savings.png}
+  {Computational overhead of MinHash lookup and diffing vs.\ wall-clock time saved.}{fig:overhead}
+
+% ============================================================================
+\section{Discussion}
+
+\begin{question}{When is task reuse beneficial?}
+\todo{Which tasks suit MinHash reuse; when a duplicate eliminates agent execution entirely
+(answer is a function of visible key fields + text that a near-copy preserves). Use reuse counts
+per dataset.}
+\end{question}
+
+\begin{question}{Is high similarity sufficient for safe reuse?}
+\todo{Concrete hard negative (e.g.\ a docs memo with the same identifier, $\hat J \approx 0.9$, status
+flipped approved $\to$ rejected; or a tickets cue flip at $\hat J \approx 0.5$). How the key check and
+the calibrated threshold reject it. Point to the MinHash-only curves in Fig.~\ref{fig:tausweep}.}
+\end{question}
+
+\begin{question}{How does the similarity threshold affect performance?}
+\todo{Trade-off between recall of duplicates (paraphrases sit at 0.1--0.4) and false merges;
+why one threshold does not fit every dataset (tickets needs $\sim$0.67, corpus is safe near 0.3 once
+the key matches).}
+\end{question}
+
+\begin{question}{When is content-level reuse effective?}
+\todo{code (near-copy adapters read one by one) vs.\ configs/logs/threads (agent greps or extracts
+keys; log lines all differ in timestamps; short e-mails). Offline sweep vs.\ what the agent actually
+read.}
+\end{question}
+
+\begin{question}{Which optimization is more valuable?}
+\todo{Task vs.\ content on accuracy, tokens, tool calls, time. When each is preferable.}
+\end{question}
+
+\begin{question}{What are the limitations of MinHash for agents?}
+\todo{Lexical vs.\ semantic equivalence (paraphrases missed, one-token flips that change the answer),
+overhead vs.\ savings, history re-sent every turn. One improvement (e.g.\ structured-field keys +
+embedding retrieval, or caching the history prefix).}
+\end{question}
+
+% ============================================================================
+\section{Reproducing}
+
+\begin{Verbatim}[fontsize=\footnotesize, frame=leftline, rulecolor=\color{accent}, framesep=6pt]
+git clone --recursive https://github.com/andrewhamara/minhash-agents && cd minhash-agents
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+echo "GEMINI_API_KEY=..." > ~/.config/spartacus/env
+.venv/bin/python -m pytest -q tests
+.venv/bin/python run.py --limit 35 --workers 4
+.venv/bin/python analyze.py --offline && .venv/bin/python analyze.py
+\end{Verbatim}
+
+\end{document}
