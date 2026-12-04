@@ -126,9 +126,10 @@ def run_job(dataset, config, args):
             row = json.loads(line)
             if not row["error"]:   # API failures are retried on a rerun; the last row per tid counts
                 done[row["tid"]] = row
-    verifier = load_verifier(dataset)
-    policy = ReusePolicy.from_env(os.path.join(DATASETS_DIR, dataset, "env"), tau=args.tau) if use_task else None
-    tasks = load_tasks(dataset)[:args.limit] if args.limit else load_tasks(dataset)
+    root = args.data_root
+    verifier = load_verifier(dataset, root)
+    policy = ReusePolicy.from_env(os.path.join(root, dataset, "env"), tau=args.tau) if use_task else None
+    tasks = load_tasks(dataset, root)[:args.limit] if args.limit else load_tasks(dataset, root)
     for task in tasks:
         tid = task["tid"]
         if tid in done:   # resume: rebuild the index exactly as the first run did
@@ -149,7 +150,7 @@ def run_job(dataset, config, args):
             row["reused"], answer = True, decision.answer
         else:
             workdir = os.path.join(args.runs, config, dataset, tid)
-            make_workdir(dataset, task, workdir)
+            make_workdir(dataset, task, workdir, root)
             counts, stats, row["error"] = run_agent(workdir, use_content, args.model, args.max_turns)
             row.update(counts)
             answer = read_answer(workdir)
@@ -181,6 +182,8 @@ def main(argv=None):
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--max-turns", type=int, default=MAX_TURNS)
     ap.add_argument("--tau", type=float, default=None, help="override the calibrated task threshold")
+    ap.add_argument("--data-root", default=DATASETS_DIR,
+                    help="folder holding <dataset>/env, verify.py and hidden/ (e.g. regenerated or held-out sets)")
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
     ap.add_argument("--runs", default=os.path.join(ROOT, "runs"), help="per-task working directories")
     args = ap.parse_args(argv)

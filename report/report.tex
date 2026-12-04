@@ -159,7 +159,8 @@ Every task got a fresh working directory with \texttt{INSTRUCTIONS.md}, \texttt{
 \texttt{task.json} and, for the corpus datasets, the task's scenario files. The model, the prompt, the
 40-turn limit and the MinHash seed were the same in every configuration, and since the harness fixes
 the temperature at 0.4 without a seed, agent runs are not exactly repeatable. Accuracy comes from each
-dataset's \texttt{verify.py}. Tool calls, model requests and input tokens are counted through the
+dataset's \texttt{verify.py}, and the hidden labels were otherwise used only after the runs, to count
+true duplicates and hard negatives for the analysis, never by the policy or the content layer. Tool calls, model requests and input tokens are counted through the
 harness's event callback using the token counts Gemini reports, and time runs from the reuse lookup to
 the final answer, so it includes the MinHash and diff overhead, which is also logged on its own. Four
 jobs ran in parallel, one per configuration, because eight ran into Gemini's per-minute token limit,
@@ -216,7 +217,7 @@ report/tables/overall.tex).}}
   lookups and diffs, with the ratio of the two above each dataset.}{fig:overhead}
 
 % ---------------------------------------------------------------------------
-\section{Discussion}\label{sec:discussion}
+\section{Answers to Questions}\label{sec:discussion}
 
 \paragraph{1. When is task reuse beneficial?} Which types of tasks are most suitable for
 MinHash-based reuse? When can identifying a duplicate eliminate agent execution entirely?
@@ -299,15 +300,20 @@ MinHash only sees words, so it misses duplicates
 that are reworded, which were nearly all of the 25 missed duplicates, and it can't tell that a single
 changed word matters, as with the docs status flip at 0.95. The key check covers the second problem only
 because each dataset names its key fields, and a task without clear structured fields would have nothing
-to fall back on but the threshold. The overhead was negligible here, under 20 seconds against more than
-an hour of agent time, but content reuse rarely paid for itself because most of the input is the
-instructions and history being re-sent every turn, which no tool-output diff touches. One improvement
+to fall back on but the threshold. The overhead was small overall, under 20 seconds against more than an
+hour of agent time, but it can still outweigh the savings, as in threads, where the content layer spent
+2.7 seconds hashing and diffing outputs and saved almost nothing, since short emails never fold.
+Content reuse also rarely pays for itself when most of the input is the instructions and history being
+re-sent every turn, which no tool-output diff touches. One improvement
 would be to point MinHash at that history instead, giving the agent only the few records LSH retrieves
 for its task rather than the whole file, which is about 30K tokens re-sent every turn in bugs. Pairing
 the key check with embedding-based retrieval would also help catch paraphrases.
 
 % ---------------------------------------------------------------------------
 \section{Reproducing}
+
+The commands below reproduce every number and figure. Adding \texttt{--data-root DIR} to
+\texttt{run.py} runs the same pipeline on regenerated or held-out tasks with the dataset layout.
 
 \begin{verbatim}
 git clone --recursive https://github.com/andrewhamara/minhash-agents

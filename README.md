@@ -37,6 +37,10 @@ mkdir -p ~/.config/spartacus && echo "GEMINI_API_KEY=..." > ~/.config/spartacus/
 The write-up is `report/report.pdf` (source `report/report.tex`, built with `tectonic report.tex`).
 Four parallel jobs keep the run under Gemini's per-minute token limit.
 
+To run on regenerated or held-out tasks, point `--data-root` at a folder with the same layout
+(`<dataset>/env`, `<dataset>/hidden`, `<dataset>/verify.py`), e.g. one written by a dataset's
+`generate.py --out DIR`.
+
 `run.py` is resumable: rerunning skips finished tasks and retries tasks that hit an API error.
 Use `--limit N` for a quick pilot on the first N tasks of each dataset.
 
