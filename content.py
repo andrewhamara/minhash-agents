@@ -11,7 +11,10 @@ model gets a `[reuse]` reference to it plus the exact line diff instead of the f
 Safety: the diff is computed on the raw, unmasked lines, so every changed number,
 identifier or key is shown verbatim, and removed lines are listed too; `expand()`
 rebuilds the full output from the base and the fold, and the tests check it is exact.
-Folds only ever point at an output that was shown in full (one hop). If the fold
+Folds only ever point at an output that was shown in full (one hop). An output that
+prints several files (`for f in config/*; do echo "== $f"; cat $f; done`) is split at
+its file-name header lines and each file is folded on its own, against files read
+earlier or printed earlier in the same output. If the fold
 is not clearly smaller (max_ratio), the output is short, or nothing is similar
 enough, the original output is returned unchanged.
 
@@ -21,6 +24,7 @@ replaces read_file and bash by wrappers that call the original tools and then fo
 
 import difflib
 import hashlib
+import os
 import re
 import time
 
@@ -32,6 +36,7 @@ HEADER = "[reuse]"
 
 class ContentReuse:
     def __init__(self, workdir, tau=0.6, max_ratio=0.5, min_chars=300):
+        self.workdir = workdir
         self.tau, self.max_ratio, self.min_chars = tau, max_ratio, min_chars
         self.core = {t.name: t for t in sp_tools.core_tools(workdir)}
         self.index = MinHashIndex(mask_numbers=True)
@@ -47,7 +52,7 @@ class ContentReuse:
                        path="File to read, relative to the working directory")
         def read_file(path):
             output = core["read_file"].run(path=path)
-            return self.fold(str(path), output, numbered=True, tool="read_file")
+            return self.fold(os.path.normpath(str(path)), output, numbered=True, tool="read_file")
 
         @sp_tools.tool("Run a shell command in the working directory",
                        command="Command line, run through the shell",
@@ -60,7 +65,7 @@ class ContentReuse:
 
     # -- folding -------------------------------------------------------------------------
     def fold(self, label, output, numbered=False, tool="tool"):
-        """The output itself, or a `[reuse]` reference to an earlier one plus the exact diff."""
+        """The output itself, or a version with repeated content replaced by `[reuse]` diffs."""
         start = time.perf_counter()
         result, info = self._fold(label, output, numbered)
         info.update(tool=tool, label=label, orig_chars=len(output), out_chars=len(result),
@@ -72,21 +77,46 @@ class ContentReuse:
         lines = strip_numbers(output) if numbered else output.split("\n")
         if lines is None or output.startswith(("ERROR", "BLOCKED")) or len(output) < self.min_chars:
             return output, {"folded": False, "reason": "short or not foldable"}
+        segments = None if numbered else split_segments(lines, self._paths())
+        if segments:   # one output printing several files: fold each file on its own
+            return self._fold_segments(output, segments)
+        folded, info = self._fold_block(label, lines)
+        return ("\n".join(folded) if folded else output), info
+
+    def _fold_segments(self, output, segments):
+        out, n_folded, bases = [], 0, []
+        for header, path, body in segments:
+            if header is not None:
+                out.append(header)
+            folded = None
+            if path and len("\n".join(body)) >= self.min_chars:
+                folded, info = self._fold_block(path, body)
+            if folded:
+                n_folded += 1
+                bases.append(info["base"])
+            out.extend(folded or body)
+        if not n_folded:
+            return output, {"folded": False, "reason": "no segment folded", "segments": len(segments)}
+        return "\n".join(out), {"folded": True, "segments": len(segments), "segments_folded": n_folded,
+                                "base": bases[0], "bases": bases}
+
+    def _fold_block(self, label, lines):
+        """Fold one block of lines against an earlier full block; None when it is shown in full."""
         text = "\n".join(lines)
         digest = hashlib.sha1(text.encode("utf-8")).hexdigest()
         if digest in self.exact:
             base = self.exact[digest]
-            return ("%s %s is identical to %s, shown in full earlier (%d lines)."
-                    % (HEADER, label, base, len(lines))), {"folded": True, "base": base, "est_j": 1.0}
+            return (["%s %s is identical to %s, shown in full earlier (%d lines)."
+                     % (HEADER, label, base, len(lines))], {"folded": True, "base": base, "est_j": 1.0})
         sig = self.index.signature(text)
         hits = [h for h in self.index.query(sig=sig) if h[0] != label]
         info = {"folded": False, "est_j": hits[0][1] if hits else 0.0, "base": hits[0][0] if hits else None}
         if hits and hits[0][1] >= self.tau:
             base = hits[0][0]
             folded = render_fold(label, base, self.bases[base], lines)
-            if len(folded) <= self.max_ratio * len(output):
+            if len(folded) <= self.max_ratio * len(text):
                 info["folded"] = True
-                return folded, info
+                return folded.split("\n"), info
             info["reason"] = "insufficient savings"
         else:
             info["reason"] = "no similar earlier output"
@@ -94,7 +124,43 @@ class ContentReuse:
             self.bases[label] = lines
             self.exact.setdefault(digest, label)
             self.index.add(label, text, sig=sig)
-        return output, info
+        return None, info
+
+    def _paths(self):
+        paths = []
+        for base, dirs, files in os.walk(self.workdir):
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
+            paths += [os.path.relpath(os.path.join(base, f), self.workdir) for f in files]
+        return sorted(paths, key=len, reverse=True)   # longest first: logs/a-10.log before logs/a-1.log
+
+
+_GREP_LINE = re.compile(r"^\S+:\d+[:-]")
+
+
+def split_segments(lines, paths):
+    """[(header line, path, body lines)] when an output prints two or more files, else None.
+
+    A header is a short line naming an existing file (`=== config/dev.yaml`, `==> a.log <==`,
+    `File: x`) with at most two other words; grep-style `path:12: text` lines never are.
+    Text before the first header is kept as a segment with no header and no path.
+    """
+    heads = []
+    for i, line in enumerate(lines):
+        if _GREP_LINE.match(line):
+            continue
+        for path in paths:
+            if path in line:
+                rest = line.replace(path, " ").replace(os.path.basename(path), " ")
+                if len(re.findall(r"[A-Za-z0-9]+", rest)) <= 2:
+                    heads.append((i, path))
+                break
+    if len(heads) < 2:
+        return None
+    segments = [(None, None, lines[:heads[0][0]])] if heads[0][0] else []
+    for k, (i, path) in enumerate(heads):
+        end = heads[k + 1][0] if k + 1 < len(heads) else len(lines)
+        segments.append((lines[i], path, lines[i + 1:end]))
+    return segments
 
 
 def strip_numbers(output):

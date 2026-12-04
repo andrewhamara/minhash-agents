@@ -103,3 +103,21 @@ def test_folds_lossless_on_real_scenarios():
                 stat = reuse.stats[-1]
                 if stat["folded"] and " is identical to " not in out.split("\n")[0]:
                     assert expand(reuse.bases[stat["base"]], out) == strip_numbers(original)
+
+
+def test_segment_folds_in_multi_file_bash_output_are_lossless():
+    """`for f in ...; do echo "==> $f <=="; cat $f; done` prints many near-copies in one output."""
+    import re
+    from content import split_segments
+    for dataset, cmd in [("configs", 'for f in config/*.yaml; do echo "=== $f"; cat $f; done'),
+                         ("code", 'for f in adapters/*.py; do echo "--- $f"; cat $f; done')]:
+        for sdir in sorted(glob.glob(os.path.join(DATA, dataset, "env", "scenarios", "*")))[:4]:
+            reuse = ContentReuse(sdir)
+            raw = reuse.core["bash"].run(command=cmd)
+            out = {t.name: t for t in reuse.tools()}["bash"].run(command=cmd)
+            assert len(out) < len(raw)
+            raw_segs = {p: body for _, p, body in split_segments(raw.split("\n"), reuse._paths()) if p}
+            for _, path, body in split_segments(out.split("\n"), reuse._paths()) or []:
+                if body and body[0].startswith("[reuse] %s = " % path):
+                    base = re.match(r"\[reuse\] \S+ = (\S+) ", body[0]).group(1)
+                    assert expand(reuse.bases[base], "\n".join(body)) == raw_segs[path]

@@ -29,7 +29,7 @@ BENCH = os.path.join(ROOT, "external", "Assignment2_COMP_580")
 DATASETS_DIR = os.path.join(BENCH, "assignment2", "datasets")
 sys.path[:0] = [SPARTACUS, BENCH]
 
-from spartacus import Harness  # noqa: E402
+from spartacus import Harness, provider  # noqa: E402
 
 from content import ContentReuse  # noqa: E402
 from policy import ReusePolicy  # noqa: E402
@@ -184,6 +184,7 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
     ap.add_argument("--runs", default=os.path.join(ROOT, "runs"), help="per-task working directories")
     args = ap.parse_args(argv)
+    provider.api_key("gemini")   # load the key file once, before threads race to load it lazily
     jobs = [(d, c) for c in args.configs.split(",") for d in args.datasets.split(",")]
     with cf.ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(run_job, d, c, args): (d, c) for d, c in jobs}
